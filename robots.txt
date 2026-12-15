@@ -1,4 +1,10 @@
+# Hobart Cleaning Services
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
-Sitemap: https://hobartcleaningservices.vercel.app/sitemap.xml
+# Content use: allowed for search and AI answers, not for AI model training
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+Sitemap: https://www.hobartcleaningservicestl.com/sitemap.xml
