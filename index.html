@@ -110,7 +110,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;bac
 @media (prefers-reduced-motion:reduce){body::after{animation:none}}
 .codebox{display:flex;gap:.5rem;align-items:center}.codebox input{margin:0;width:9rem;padding:.5rem .6rem;text-transform:uppercase}
 .btn.sm{padding:.5rem 1rem;font-size:.95rem}
-.total .pr{color:var(--ink)}.pr s{color:var(--muted);font-size:1.1rem;margin-right:.6rem}
+.total{flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:.1rem .9rem}
+.total>span:first-child{flex:1 0 100%}
+.total .pr{color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .9rem;line-height:1.05}
+.pr s{font:800 3.4rem/1 "Bricolage Grotesque",sans-serif;color:var(--red);text-decoration:line-through;text-decoration-thickness:.12em;text-decoration-color:var(--red);margin:0}
+#code,#dcode{color:var(--red);font-weight:700;border-color:var(--red)}
+@media (max-width:480px){.pr s{font-size:2.5rem}.total strong{font-size:2rem}.total .pr,.total{gap:.1rem .6rem}}
 [hidden]{display:none!important}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -328,7 +333,7 @@ function calc(){
   const p=s==='prem'?D.prem[b][f]:D[s][b];
   const off=discOf(p,s),fin=p-off,pre=s==='prem'?'':'From ';
   $('price').textContent=pre+money(fin);
-  $('was').hidden=!off;$('was').textContent=off?pre+money(p):'';
+  $('was').hidden=!off;$('was').textContent=off?money(p):'';
   codeMsg(off);
   $('plabel').textContent=s==='prem'?(f==='o'?'Price':'Price per clean'):'Estimated price';
   const m=MINS[s]&&MINS[s][b];
@@ -383,7 +388,7 @@ document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{
 $('applycode').addEventListener('click',()=>applyCode($('code').value));
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyCode($('code').value)}});
 $('dcode').addEventListener('change',()=>applyCode($('dcode').value));
-calc();
+applyCode('XMAS26'); /* prefill and apply the Christmas code on load */
 </script>
 </body>
 </html>
