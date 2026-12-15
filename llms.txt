@@ -14,7 +14,7 @@
 - Website: https://hobartcleaningservices.vercel.app/
 
 ## Prices (flat rate by home size, estimates for a property in good condition)
-- Once-off house clean: studio and 1 bedroom $132, 2 bedrooms $165, 3 bedrooms $198, 4 bedrooms $264
-- Spring / deep clean from: studio and 1 bedroom $231, 2 bedrooms $297, 3 bedrooms $363, 4 bedrooms $462
-- End of lease from: 1 bedroom $440, 2 bedrooms $550, 3 bedrooms $660, 4 bedrooms $990
+- Once-off house clean: studio and 1 bedroom $117, 2 bedrooms $145, 3 bedrooms $175, 4 bedrooms $233
+- Spring / deep clean from: studio and 1 bedroom $204, 2 bedrooms $261, 3 bedrooms $320, 4 bedrooms $406
+- End of lease from: 1 bedroom $387, 2 bedrooms $485, 3 bedrooms $580, 4 bedrooms $870
 - Weekly cleans 10% off, fortnightly 5% off

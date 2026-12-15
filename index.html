@@ -6,7 +6,7 @@
 <title>House Cleaning Hobart | Prices & End of Lease Cleaning</title>
 <meta name="description" content="House cleaning prices in Hobart: flat-rate once-off cleans, regular home cleaning, spring cleans and end of lease cleaning. See our rates and get an instant price.">
 <link rel="canonical" href="https://hobartcleaningservices.vercel.app/">
-<meta name="theme-color" content="#1d8ea6">
+<meta name="theme-color" content="#1b6b3a">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_AU">
 <meta property="og:title" content="House Cleaning Hobart | Prices & End of Lease Cleaning">
 <meta property="og:description" content="House cleaning prices in Hobart: flat-rate once-off cleans, regular home cleaning, spring cleans and end of lease cleaning. See our rates and get an instant price."><meta property="og:url" content="https://hobartcleaningservices.vercel.app/">
@@ -15,10 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7fbfa;--surface:#fff;--ink:#12303a;--muted:#4d6a72;--line:#cfe0dd;--accent:#1d8ea6;--accent-ink:#fff;--lemon:#f4e45a;--lemon-ink:#12303a;--mist:#e2f0ee;
+:root{--bg:#fffdf8;--surface:#fff;--ink:#1d2b24;--muted:#55645b;--line:#ddd9cc;--accent:#1b6b3a;--accent-ink:#fff;--red:#c1121f;--red-ink:#fff;--snow:rgba(110,140,125,.55);--lemon:#f2c14e;--lemon-ink:#1d2b24;--mist:#eef5ec;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1f25;--surface:#15303a;--ink:#e8f3f1;--muted:#9fbcc2;--line:#27454f;--accent:#4cc3dc;--accent-ink:#0e1f25;--mist:#16313a}}
-:root[data-theme="dark"]{--bg:#0e1f25;--surface:#15303a;--ink:#e8f3f1;--muted:#9fbcc2;--line:#27454f;--accent:#4cc3dc;--accent-ink:#0e1f25;--mist:#16313a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10201a;--surface:#172b22;--ink:#eef5ee;--muted:#a9bfb0;--line:#2b4435;--accent:#62c98a;--accent-ink:#10201a;--red:#ff6b6b;--red-ink:#2b0a0d;--snow:rgba(255,255,255,.7);--mist:#1b3227}}
+:root[data-theme="dark"]{--bg:#10201a;--surface:#172b22;--ink:#eef5ee;--muted:#a9bfb0;--line:#2b4435;--accent:#62c98a;--accent-ink:#10201a;--red:#ff6b6b;--red-ink:#2b0a0d;--snow:rgba(255,255,255,.7);--mist:#1b3227}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Figtree,system-ui,sans-serif}
@@ -31,7 +31,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:1.1
 .logo span{background:var(--lemon);color:var(--lemon-ink);padding:0 .3em;border-radius:.3em;margin-right:.15em}
 nav a{margin-left:1.4rem;text-decoration:none;color:var(--muted);font-weight:500}
 nav a:hover{color:var(--ink)}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:.6rem;padding:.8rem 1.4rem;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn{display:inline-block;background:var(--red);color:var(--red-ink);border:0;border-radius:.6rem;padding:.8rem 1.4rem;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{filter:brightness(1.08)}
 .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:center;padding:3rem 0 4.5rem}
 .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800}
@@ -102,10 +102,21 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
 .pc li{padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.98rem;line-height:1.4}.pc li:last-child{border-bottom:0}
 .pick{margin:1rem auto 1.4rem;background:var(--lemon);color:var(--lemon-ink);border:0;border-radius:999px;padding:.8rem 2.2rem;font:700 1rem Figtree,sans-serif;cursor:pointer}
 .pick:hover{filter:brightness(.95)}
+.lights{height:14px;background-repeat:repeat-x;background-image:radial-gradient(circle,#c1121f 4px,transparent 5px),radial-gradient(circle,#f2c14e 4px,transparent 5px),radial-gradient(circle,#1b6b3a 4px,transparent 5px);background-size:72px 14px;background-position:0 0,24px 0,48px 0}
+.promo{background:var(--red);color:var(--red-ink);text-align:center;padding:.55rem 1rem;font-weight:600;font-size:.95rem}
+.hero .eyebrow{display:inline-block;background:var(--lemon);color:var(--lemon-ink);font-weight:700;border-radius:999px;padding:.25rem .9rem;margin:0 0 1rem;font-size:.95rem}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background-image:radial-gradient(3px 3px at 20px 30px,var(--snow),transparent),radial-gradient(2px 2px at 90px 80px,var(--snow),transparent),radial-gradient(3px 3px at 160px 20px,var(--snow),transparent),radial-gradient(2px 2px at 60px 140px,var(--snow),transparent),radial-gradient(3px 3px at 130px 110px,var(--snow),transparent);background-size:200px 200px;animation:snow 14s linear infinite}
+@keyframes snow{to{background-position:30px 200px}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+.codebox{display:flex;gap:.5rem;align-items:center}.codebox input{margin:0;width:9rem;padding:.5rem .6rem;text-transform:uppercase}
+.btn.sm{padding:.5rem 1rem;font-size:.95rem}
+.total .pr{color:var(--ink)}.pr s{color:var(--muted);font-size:1.1rem;margin-right:.6rem}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<div class="lights" aria-hidden="true"></div>
+<div class="promo">🎄 Christmas special: use code XMAS26 when you get your price for our Christmas prices</div>
 <div class="wrap">
 <header>
   <a class="logo" href="#top"><span>Hobart</span>Cleaning Services</a>
@@ -115,6 +126,7 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
 <main id="top">
 <div class="hero">
   <div>
+    <p class="eyebrow">🎄 Christmas special</p>
     <h1>Come home to a clean house in Hobart.</h1>
     <p>Flat-rate pricing by the size of your home. Get your price in seconds, then book online or call 0458 283 459.</p>
   </div>
@@ -126,7 +138,9 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
       <select id="bed"><option value="0">Studio</option><option value="1">1 bedroom</option><option value="2" selected>2 bedrooms</option><option value="3">3 bedrooms</option><option value="4">4 bedrooms</option></select></div>
     <div class="row" id="freqrow"><label for="freq">How often</label>
       <select id="freq"><option value="o">One time</option><option value="w">Every week (10% off)</option><option value="f">Every 2 weeks (5% off)</option><option value="m">Every 4 weeks</option></select></div>
-    <div class="total"><span id="plabel">Price per clean</span><strong id="price">$0</strong></div>
+    <div class="row" id="coderow"><label for="code">Discount code</label><div class="codebox"><input id="code" placeholder="Enter code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="btn alt sm" id="applycode">Apply</button></div></div>
+    <p class="note" id="codemsg" role="status"></p>
+    <div class="total"><span id="plabel">Price per clean</span><span class="pr"><s id="was" hidden></s><strong id="price">$0</strong></span></div>
     <button class="btn" id="open" type="button">Book this clean</button>
     <p class="note" id="mins"></p>
     <p class="note">Prices are estimates for a property in good condition. If it differs from your description, we’ll contact you before we start.</p>
@@ -151,13 +165,13 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
   <p class="lead">The actual cost may vary with the size and condition of the property, specific cleaning requirements and any additional services requested. We will tell you about any changes clearly and promptly.</p>
   <h4 class="sh">Initial inspection upon arrival</h4>
   <p class="lead">If our team finds that the property’s condition, description or scope of work differs from what was provided, we will contact you before starting to discuss any necessary changes to your booking. If we are unable to reach you, the service will go ahead on a best-effort basis.</p>
-  <div class="cards c5"><article class="pc"><h4>Studio</h4><div class="band2"><span>$83</span> <small>/ -10% weekly</small></div><ul><li>Fortnightly -5%<br>$88</li><li>Monthly<br>$92</li><li>Once off<br>$92</li><li>Deep Clean<br>$161</li><li>Min Duration:<br>2 hours</li></ul><button type="button" class="pick" data-s="prem" data-b="0">Book Now</button></article><article class="pc"><h4>1 Bedroom</h4><div class="band2"><span>$83</span> <small>/ -10% weekly</small></div><ul><li>Fortnightly -5%<br>$88</li><li>Monthly<br>$92</li><li>Once off<br>$92</li><li>Deep Clean<br>$161</li><li>Min Duration:<br>2 hours</li></ul><button type="button" class="pick" data-s="prem" data-b="1">Book Now</button></article><article class="pc"><h4>2 Bedrooms</h4><div class="band2 hl"><span>$104</span> <small>/ -10% weekly</small></div><ul><li>Fortnightly -5%<br>$110</li><li>Monthly<br>$115</li><li>Once off<br>$115</li><li>Deep Clean<br>$207</li><li>Min Duration:<br>2.5 hours</li></ul><button type="button" class="pick" data-s="prem" data-b="2">Book Now</button></article><article class="pc"><h4>3 Bedrooms</h4><div class="band2"><span>$125</span> <small>/ -10% weekly</small></div><ul><li>Fortnightly -5%<br>$132</li><li>Monthly<br>$138</li><li>Once off<br>$138</li><li>Deep Clean<br>$253</li><li>Min Duration:<br>3 hours</li></ul><button type="button" class="pick" data-s="prem" data-b="3">Book Now</button></article><article class="pc"><h4>4 Bedrooms</h4><div class="band2"><span>$166</span> <small>/ -10% weekly</small></div><ul><li>Fortnightly -5%<br>$175</li><li>Monthly<br>$184</li><li>Once off<br>$184</li><li>Deep Clean<br>$322</li><li>Min Duration:<br>4 hours</li></ul><button type="button" class="pick" data-s="prem" data-b="4">Book Now</button></article></div>
+  <div class="cards c5"><article class="pc"><h4>Studio</h4><div class="band2"><span>$106</span> <small>/ -10% weekly</small></div><ul><li>Fortnightly -5%<br>$112</li><li>Monthly<br>$117</li><li>Once off<br>$117</li><li>Deep Clean<br>$204</li><li>Min Duration:<br>2 hours</li></ul><button type="button" class="pick" data-s="prem" data-b="0">Book Now</button></article><article class="pc"><h4>1 Bedroom</h4><div class="band2"><span>$106</span> <small>/ -10% weekly</small></div><ul><li>Fortnightly -5%<br>$112</li><li>Monthly<br>$117</li><li>Once off<br>$117</li><li>Deep Clean<br>$204</li><li>Min Duration:<br>2 hours</li></ul><button type="button" class="pick" data-s="prem" data-b="1">Book Now</button></article><article class="pc"><h4>2 Bedrooms</h4><div class="band2 hl"><span>$132</span> <small>/ -10% weekly</small></div><ul><li>Fortnightly -5%<br>$139</li><li>Monthly<br>$145</li><li>Once off<br>$145</li><li>Deep Clean<br>$261</li><li>Min Duration:<br>2.5 hours</li></ul><button type="button" class="pick" data-s="prem" data-b="2">Book Now</button></article><article class="pc"><h4>3 Bedrooms</h4><div class="band2"><span>$158</span> <small>/ -10% weekly</small></div><ul><li>Fortnightly -5%<br>$167</li><li>Monthly<br>$175</li><li>Once off<br>$175</li><li>Deep Clean<br>$320</li><li>Min Duration:<br>3 hours</li></ul><button type="button" class="pick" data-s="prem" data-b="3">Book Now</button></article><article class="pc"><h4>4 Bedrooms</h4><div class="band2"><span>$210</span> <small>/ -10% weekly</small></div><ul><li>Fortnightly -5%<br>$221</li><li>Monthly<br>$233</li><li>Once off<br>$233</li><li>Deep Clean<br>$406</li><li>Min Duration:<br>4 hours</li></ul><button type="button" class="pick" data-s="prem" data-b="4">Book Now</button></article></div>
   <h3 class="gh">Spring cleaning / deep clean price guide</h3>
   <p class="lead">Straightforward flat-rate pricing for spring cleaning and deep cleaning, based on the size of your home and the number of bedrooms. The listed price is an estimate for a property in good condition. Additional charges may apply if the property’s condition differs from the description provided.</p>
-  <div class="cards c4"><article class="pc"><h4>1 Bedroom</h4><div class="band2"><span>From $161</span></div><ul><li>Kitchen</li><li>Lounge / Dining</li><li>Entry / Hallway</li><li>1 Bathroom</li><li>Min Duration:<br>3.5 hours</li></ul><button type="button" class="pick" data-s="deep" data-b="1">Book Now</button></article><article class="pc"><h4>2 Bedrooms</h4><div class="band2 hl"><span>From $207</span></div><ul><li>Kitchen</li><li>Lounge / Dining</li><li>Entry / Hallway</li><li>1 Bathroom</li><li>Min Duration:<br>4.5 hours</li></ul><button type="button" class="pick" data-s="deep" data-b="2">Book Now</button></article><article class="pc"><h4>3 Bedrooms</h4><div class="band2"><span>From $253</span></div><ul><li>Kitchen</li><li>Lounge / Dining</li><li>Entry / Hallway</li><li>1 Bathroom</li><li>Min Duration:<br>5.5 hours</li></ul><button type="button" class="pick" data-s="deep" data-b="3">Book Now</button></article><article class="pc"><h4>4 Bedrooms</h4><div class="band2"><span>From $322</span></div><ul><li>Kitchen</li><li>Dining + Lounge</li><li>Entry / Hallway</li><li>2 Bathrooms</li><li>Min Duration:<br>7 hours</li></ul><button type="button" class="pick" data-s="deep" data-b="4">Book Now</button></article></div>
+  <div class="cards c4"><article class="pc"><h4>1 Bedroom</h4><div class="band2"><span>From $204</span></div><ul><li>Kitchen</li><li>Lounge / Dining</li><li>Entry / Hallway</li><li>1 Bathroom</li><li>Min Duration:<br>3.5 hours</li></ul><button type="button" class="pick" data-s="deep" data-b="1">Book Now</button></article><article class="pc"><h4>2 Bedrooms</h4><div class="band2 hl"><span>From $261</span></div><ul><li>Kitchen</li><li>Lounge / Dining</li><li>Entry / Hallway</li><li>1 Bathroom</li><li>Min Duration:<br>4.5 hours</li></ul><button type="button" class="pick" data-s="deep" data-b="2">Book Now</button></article><article class="pc"><h4>3 Bedrooms</h4><div class="band2"><span>From $320</span></div><ul><li>Kitchen</li><li>Lounge / Dining</li><li>Entry / Hallway</li><li>1 Bathroom</li><li>Min Duration:<br>5.5 hours</li></ul><button type="button" class="pick" data-s="deep" data-b="3">Book Now</button></article><article class="pc"><h4>4 Bedrooms</h4><div class="band2"><span>From $406</span></div><ul><li>Kitchen</li><li>Dining + Lounge</li><li>Entry / Hallway</li><li>2 Bathrooms</li><li>Min Duration:<br>7 hours</li></ul><button type="button" class="pick" data-s="deep" data-b="4">Book Now</button></article></div>
   <h3 class="gh">Transparent end of lease pricing</h3>
   <p class="lead">Simple flat end of lease cleaning pricing based on the size of the home and the number of bedrooms. Our Bond Back Guarantee is our commitment to you. Should your agent have a concern with the cleaning service you have received, we will work with you to make it right.</p>
-  <div class="cards c4"><article class="pc"><h4>1 Bedroom</h4><div class="band2"><span>From $307</span></div><ul><li>Kitchen</li><li>Lounge / Dining</li><li>Entry / Hallway</li><li>1 Bathroom</li><li>Bond Back Guarantee</li></ul><button type="button" class="pick" data-s="eol" data-b="1">Book Now</button></article><article class="pc"><h4>2 Bedrooms</h4><div class="band2"><span>From $384</span></div><ul><li>Kitchen</li><li>Lounge / Dining</li><li>Entry / Hallway</li><li>1 Bathroom</li><li>Bond Back Guarantee</li></ul><button type="button" class="pick" data-s="eol" data-b="2">Book Now</button></article><article class="pc"><h4>3 Bedrooms</h4><div class="band2"><span>From $460</span></div><ul><li>Kitchen</li><li>Lounge / Dining</li><li>Entry / Hallway</li><li>1 Bathroom</li><li>Bond Back Guarantee</li></ul><button type="button" class="pick" data-s="eol" data-b="3">Book Now</button></article><article class="pc"><h4>4 Bedrooms</h4><div class="band2"><span>From $690</span></div><ul><li>Kitchen</li><li>Dining + 2 x Lounge</li><li>Entry / Hallway</li><li>2 Bathrooms</li><li>Bond Back Guarantee</li></ul><button type="button" class="pick" data-s="eol" data-b="4">Book Now</button></article></div>
+  <div class="cards c4"><article class="pc"><h4>1 Bedroom</h4><div class="band2"><span>From $387</span></div><ul><li>Kitchen</li><li>Lounge / Dining</li><li>Entry / Hallway</li><li>1 Bathroom</li><li>Bond Back Guarantee</li></ul><button type="button" class="pick" data-s="eol" data-b="1">Book Now</button></article><article class="pc"><h4>2 Bedrooms</h4><div class="band2"><span>From $485</span></div><ul><li>Kitchen</li><li>Lounge / Dining</li><li>Entry / Hallway</li><li>1 Bathroom</li><li>Bond Back Guarantee</li></ul><button type="button" class="pick" data-s="eol" data-b="2">Book Now</button></article><article class="pc"><h4>3 Bedrooms</h4><div class="band2"><span>From $580</span></div><ul><li>Kitchen</li><li>Lounge / Dining</li><li>Entry / Hallway</li><li>1 Bathroom</li><li>Bond Back Guarantee</li></ul><button type="button" class="pick" data-s="eol" data-b="3">Book Now</button></article><article class="pc"><h4>4 Bedrooms</h4><div class="band2"><span>From $870</span></div><ul><li>Kitchen</li><li>Dining + 2 x Lounge</li><li>Entry / Hallway</li><li>2 Bathrooms</li><li>Bond Back Guarantee</li></ul><button type="button" class="pick" data-s="eol" data-b="4">Book Now</button></article></div>
 </div></section>
 
 <section id="how" class="band"><div class="wrap">
@@ -179,10 +193,10 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
 
 <section id="faq"><div class="wrap">
   <h2>House cleaning cost: common questions</h2>
-  <details><summary>How much do house cleaners charge in Hobart?</summary><p>We charge flat rates by home size. A once-off house clean starts at $92 for a studio or 1-bedroom home and $115 for 2 bedrooms, and regular weekly and fortnightly cleans cost less per visit. See the price list above or use the calculator for your home.</p></details>
+  <details><summary>How much do house cleaners charge in Hobart?</summary><p>We charge flat rates by home size. A once-off house clean starts at $117 for a studio or 1-bedroom home and $145 for 2 bedrooms, and regular weekly and fortnightly cleans cost less per visit. See the price list above or use the calculator for your home.</p></details>
   <details><summary>Do you charge per hour?</summary><p>No. Our house cleaning price is a flat rate based on the size of your home, with a minimum time on site so the job is done properly.</p></details>
-  <details><summary>How much does end of lease cleaning cost?</summary><p>End of lease cleaning in Hobart starts from $307 for a 1-bedroom home, $384 for 2 bedrooms, $460 for 3 bedrooms and $690 for 4 bedrooms, with our Bond Back Guarantee.</p></details>
-  <details><summary>How much does a spring clean or deep clean cost?</summary><p>Spring cleaning starts from $161 for a studio or 1-bedroom home, $207 for 2 bedrooms, $253 for 3 bedrooms and $322 for 4 bedrooms.</p></details>
+  <details><summary>How much does end of lease cleaning cost?</summary><p>End of lease cleaning in Hobart starts from $387 for a 1-bedroom home, $485 for 2 bedrooms, $580 for 3 bedrooms and $870 for 4 bedrooms, with our Bond Back Guarantee.</p></details>
+  <details><summary>How much does a spring clean or deep clean cost?</summary><p>Spring cleaning starts from $204 for a studio or 1-bedroom home, $261 for 2 bedrooms, $320 for 3 bedrooms and $406 for 4 bedrooms.</p></details>
   <details><summary>Can I book a once-off cleaning service?</summary><p>Yes. Choose “One time” in the price calculator and book online, or call us on 0458 283 459. You can also set up a regular clean every 4 weeks, fortnightly or weekly.</p></details>
   <details><summary>Where do you work?</summary><p>We are a Hobart, Tasmania cleaning company and we travel to your home.</p></details>
 </div></section>
@@ -193,12 +207,14 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
   <p><a class="btn" href="tel:0458283459">Call 0458 283 459</a></p>
 </div></section>
 
-<footer><div class="wrap">© 2026 Hobart Cleaning Services · Hobart, Tasmania · We travel to you · Open 7 days, 8am–8pm</div></footer>
+<footer><div class="wrap">🎄 Merry Christmas from all of us · © 2026 Hobart Cleaning Services · Hobart, Tasmania · We travel to you · Open 7 days, 8am–8pm</div></footer>
 
 <dialog id="dlg" aria-labelledby="dt">
   <div class="dh"><h2 id="dt">Book your clean</h2><button class="x" id="close" type="button" aria-label="Close">×</button></div>
   <div id="formwrap">
   <p class="sum" id="sum"></p>
+  <label>Discount code (optional)<input id="dcode" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+  <p class="note" id="dmsg" role="status"></p>
   <label id="dfrow">How often<select class="f" id="dfreq"><option value="o">One time</option><option value="w">Every week (10% off)</option><option value="f">Every 2 weeks (5% off)</option><option value="m">Every 4 weeks</option></select></label>
   <form id="bf" novalidate>
     <fieldset><legend>Service area</legend>
@@ -238,13 +254,39 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
 </dialog>
 
 <script>
-const D={prem:{0:{w:83,f:88,m:92,o:92},1:{w:83,f:88,m:92,o:92},2:{w:104,f:110,m:115,o:115},3:{w:125,f:132,m:138,o:138},4:{w:166,f:175,m:184,o:184}},
- deep:{0:161,1:161,2:207,3:253,4:322},eol:{1:307,2:384,3:460,4:690}};
+const D={prem:{0:{w:106,f:112,m:117,o:117},1:{w:106,f:112,m:117,o:117},2:{w:132,f:139,m:145,o:145},3:{w:158,f:167,m:175,o:175},4:{w:210,f:221,m:233,o:233}},
+ deep:{0:204,1:204,2:261,3:320,4:406},eol:{1:387,2:485,3:580,4:870}};
+/* Standard "Christmas" prices. Code type 'base' brings the price down to these. */
+const DBASE={prem:{0:{w:75,f:80,m:83,o:83},1:{w:75,f:80,m:83,o:83},2:{w:94,f:99,m:104,o:104},3:{w:113,f:119,m:125,o:125},4:{w:150,f:158,m:166,o:166}},
+ deep:{0:145,1:145,2:187,3:228,4:290},eol:{1:277,2:346,3:414,4:621}};
 const MINS={prem:{0:2,1:2,2:2.5,3:3,4:4},deep:{1:3.5,2:4.5,3:5.5,4:7}};
 const $=id=>document.getElementById(id);
 /* CALENDLY: paste your Calendly event link between the quotes, e.g. 'https://calendly.com/your-name/house-clean'.
    'default' is used for every service. Add a different link for prem / deep / eol if you set up separate events. */
 const CAL={default:'',prem:'',deep:'',eol:''};
+/* DISCOUNT CODES: add codes below in CAPITALS.
+   type: 'percent', 'fixed' (dollars off) or 'base' (drops the price to the matching price in DBASE). Optional: services:['prem','deep','eol'] to limit it, expires:'2026-12-31' (last valid day).
+   Example:  XMAS10:{type:'percent',value:10,label:'10% off',expires:'2026-12-31'}  */
+const DISCOUNTS={XMAS26:{type:'base',label:'Christmas prices'}};
+let applied=null;
+function discOf(p,s){const d=applied&&DISCOUNTS[applied];if(!d)return 0;if(d.services&&!d.services.includes(s))return 0;if(d.type==='base'){const b=$('bed').value,f=s==='prem'?$('freq').value:'o';return Math.max(0,p-(s==='prem'?DBASE.prem[b][f]:DBASE[s][b]))}return d.type==='percent'?Math.round(p*d.value/100):Math.min(p,d.value)}
+function codeMsg(off){
+  if(!applied)return;
+  const d=DISCOUNTS[applied];
+  $('codemsg').textContent=off?'Code '+applied+' applied: '+(d.label||'discount')+'.':'This code doesn’t apply to the selected service.';
+}
+function applyCode(v){
+  const c=(v||'').trim().toUpperCase();
+  $('code').value=c;$('dcode').value=c;
+  const el=$('codemsg');
+  if(!c){applied=null;el.textContent=''}
+  else if(!DISCOUNTS[c]){applied=null;el.textContent='That code isn’t valid.'}
+  else if(DISCOUNTS[c].expires&&new Date()>new Date(DISCOUNTS[c].expires+'T23:59:59')){applied=null;el.textContent='That code has expired.'}
+  else applied=c;
+  calc();
+  $('dmsg').textContent=el.textContent;
+  if($('dlg').open)$('sum').textContent=cur.text;
+}
 /* GOOGLE CALENDAR: paste the Web app URL from Apps Script (ends in /exec) between the quotes. */
 const APPS={url:'https://script.google.com/macros/s/AKfycbyrgNFM8Hb78SoXJUI5UB7cyWppwiwVR_qr7QuLyn7TY5YYcu9nMZ8WRc0_F9FCkIp1/exec',token:'hcs-2815c361ca0e8eba'};
 function to24(t){const m=t.match(/(\d+):(\d+) (am|pm)/i);let h=+m[1];if(/pm/i.test(m[3])&&h<12)h+=12;if(/am/i.test(m[3])&&h===12)h=0;return String(h).padStart(2,'0')+':'+m[2]}
@@ -282,12 +324,15 @@ function calc(){
   $('freqrow').hidden=s!=='prem';
   const b=$('bed').value,f=s==='prem'?$('freq').value:'o';
   const p=s==='prem'?D.prem[b][f]:D[s][b];
-  $('price').textContent=(s==='prem'?'':'From ')+money(p);
+  const off=discOf(p,s),fin=p-off,pre=s==='prem'?'':'From ';
+  $('price').textContent=pre+money(fin);
+  $('was').hidden=!off;$('was').textContent=off?pre+money(p):'';
+  codeMsg(off);
   $('plabel').textContent=s==='prem'?(f==='o'?'Price':'Price per clean'):'Estimated price';
   const m=MINS[s]&&MINS[s][b];
   $('mins').textContent=m?'Minimum time on site: '+m+' hours.':'';
   const sv=$('svc').selectedOptions[0].text,bd=$('bed').selectedOptions[0].text;
-  cur={text:sv+', '+bd+(s==='prem'?', '+FQ[f]:'')+' — '+(s==='prem'?'':'from ')+money(p)};
+  cur={text:sv+', '+bd+(s==='prem'?', '+FQ[f]:'')+' — '+(s==='prem'?'':'from ')+money(fin)+(off?' (code '+applied+' applied, was '+money(p)+')':'')};
 }
 ['svc','bed','freq'].forEach(i=>$(i).addEventListener('change',calc));
 const dlg=$('dlg');
@@ -333,6 +378,9 @@ document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{
   calc();
   $('open').click();
 }));
+$('applycode').addEventListener('click',()=>applyCode($('code').value));
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyCode($('code').value)}});
+$('dcode').addEventListener('change',()=>applyCode($('dcode').value));
 calc();
 </script>
 </body>
