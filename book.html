@@ -166,7 +166,7 @@ footer a{color:#dbe8ee;text-decoration:none}footer a:hover{text-decoration:under
       <label>Stories
         <select id="sto"><option value="1" selected>1 storey</option><option value="2">2 storeys</option><option value="3">3 or more storeys</option></select></label>
     </div>
-    <p class="note">Prices are based on one bathroom and a single-storey home. If yours is different, we’ll confirm any change with you before the clean.</p>
+    <p class="note" id="snote">Prices are for a single-storey home. Each extra storey is $40.</p>
   </div>
 
   <div class="blk">
@@ -244,6 +244,7 @@ footer a{color:#dbe8ee;text-decoration:none}footer a:hover{text-decoration:under
     <div class="sr"><span>Bathrooms</span><b id="s_bath"></b></div>
     <div class="sr" id="s_xbrow" hidden><span>Extra bathrooms</span><b id="s_xb"></b></div>
     <div class="sr"><span>Stories</span><b id="s_sto"></b></div>
+    <div class="sr" id="s_xsrow" hidden><span>Extra storeys</span><b id="s_xs"></b></div>
     <div class="sr"><span>Extras</span><b id="s_x">None</b></div>
     <div class="sr"><span>Date</span><b id="s_dt">Not chosen</b></div>
     <div class="sr"><span>Minimum time</span><b id="s_min"></b></div>
@@ -308,7 +309,7 @@ const D={prem:{0:{w:106,f:112,m:117,o:117},1:{w:106,f:112,m:117,o:117},2:{w:132,
 const DBASE={prem:{0:{w:75,f:80,m:83,o:83},1:{w:75,f:80,m:83,o:83},2:{w:94,f:99,m:104,o:104},3:{w:113,f:119,m:125,o:125},4:{w:150,f:158,m:166,o:166}},
  deep:{0:145,1:145,2:187,3:228,4:290},eol:{1:277,2:346,3:414,4:621}};
 const MINS={prem:{0:2,1:2,2:2.5,3:3,4:4},deep:{0:2.5,1:3.5,2:4.5,3:5.5,4:7}};
-const XB=30.9;
+const XB=30.9,XS=40;
 const XP={'Garage':40,'Balcony':30,'Oven / stove clean':40};
 const DISCOUNTS={XMAS26:{type:'base',label:'Christmas prices'}};
 const APPS={url:'https://script.google.com/macros/s/AKfycbyrgNFM8Hb78SoXJUI5UB7cyWppwiwVR_qr7QuLyn7TY5YYcu9nMZ8WRc0_F9FCkIp1/exec',token:'hcs-2815c361ca0e8eba'};
@@ -347,9 +348,11 @@ function render(){
   $('bnote').textContent='Price includes '+incl+' bathroom'+(incl>1?'s':'')+'. Each extra bathroom is $30.90.';
   $('s_xbrow').hidden=!xn;$('s_xb').textContent=xn?(xn+' × $30.90 = '+money(xb)):'';
   const xl=extras(),xx=xl.reduce((a,v)=>a+(XP[v]||0),0);
-  const off=discOf(p,s),fin=Math.round((p-off+xb+xx)*100)/100;
+  const sn=Math.max(0,+$('sto').value-1),xsv=Math.round(sn*XS*100)/100;
+  $('s_xsrow').hidden=!sn;$('s_xs').textContent=sn?(sn+' × $40 = '+money(xsv)):'';
+  const off=discOf(p,s),fin=Math.round((p-off+xb+xx+xsv)*100)/100;
   $('price').textContent=(s==='prem'?'':'From ')+money(fin);
-  $('was').hidden=!off;$('was').textContent=off?money(Math.round((p+xb+xx)*100)/100):'';
+  $('was').hidden=!off;$('was').textContent=off?money(Math.round((p+xb+xx+xsv)*100)/100):'';
   $('plabel').textContent=s==='prem'?(f==='o'?'Total':'Per clean'):'Estimated total';
   if(applied){const d=DISCOUNTS[applied];$('codemsg').textContent=off?'Code '+applied+' applied: '+(d.label||'discount')+'.':'This code doesn’t apply to the selected service.'}
   const m=MINS[s]&&MINS[s][b];
@@ -359,7 +362,7 @@ function render(){
   const x=xl;$('s_x').textContent=x.length?x.map(v=>v+' ($'+XP[v]+')').join(', '):'None';
   const d=$('dt1').value;
   $('s_dt').textContent=d?new Date(d+'T00:00:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})+', '+$('tm').value:'Not chosen';
-  cur={home:bt+', '+st,text:SV[s]+', '+BD[b]+(s==='prem'?', '+FQ[f]:'')+' — '+(s==='prem'?'':'from ')+money(fin)+(xn?' (includes '+xn+' extra bathroom'+(xn>1?'s':'')+')':'')+(xx?' (includes extras: '+xl.join(', ')+')':'')+(off?' (code '+applied+' applied, was '+money(Math.round((p+xb+xx)*100)/100)+')':''),
+  cur={home:bt+', '+st,text:SV[s]+', '+BD[b]+(s==='prem'?', '+FQ[f]:'')+' — '+(s==='prem'?'':'from ')+money(fin)+(xn?' (includes '+xn+' extra bathroom'+(xn>1?'s':'')+')':'')+(sn?' (includes '+sn+' extra storey'+(sn>1?'s':'')+')':'')+(xx?' (includes extras: '+xl.join(', ')+')':'')+(off?' (code '+applied+' applied, was '+money(Math.round((p+xb+xx+xsv)*100)/100)+')':''),
     svc:SV[s],size:BD[b],freq:(s==='prem'?FQ[f]:''),price:fin,code:(off?applied:''),mins:m};
 }
 ['svc','bed','bath','sto','tm','dt1'].forEach(i=>$(i).addEventListener('change',render));
