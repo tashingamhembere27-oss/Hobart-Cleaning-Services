@@ -6,6 +6,7 @@ const DEFAULT_SITE = 'https://www.hobartcleaningservicestl.com';
 // Send the buyer back to the same address they started on (the browser saves their gift details per address).
 const ALLOWED = ['https://www.hobartcleaningservicestl.com', 'https://hobartcleaningservicestl.com', 'https://hobartcleaningservices.vercel.app'];
 const EXTRA_BATHROOM = 30.9; // dollars, each extra bathroom
+const EXTRA_STOREY = 40; // dollars, each storey above the first
 
 // Gift prices in dollars (same as the table on gift.html)
 const PRICES = {
@@ -30,6 +31,7 @@ module.exports = async (req, res) => {
   const service = String(b.service || '');
   const bed = Number(b.bed);
   const bath = Math.min(Math.max(Math.floor(Number(b.bath) || 1), 1), 4);
+  const storeys = Math.min(Math.max(Math.floor(Number(b.storeys) || 1), 1), 3);
   const ref = String(b.ref || '');
   const email = String(b.email || '').trim();
 
@@ -39,6 +41,7 @@ module.exports = async (req, res) => {
 
   const included = bed >= 3 ? 2 : 1;
   const extra = Math.max(0, bath - included);
+  const extraStoreys = storeys - 1;
 
   const origin = String(req.headers.origin || '').replace(/\/$/, '');
   const SITE = ALLOWED.includes(origin) ? origin : DEFAULT_SITE;
@@ -52,11 +55,19 @@ module.exports = async (req, res) => {
   p.set('line_items[0][price_data][currency]', 'aud');
   p.set('line_items[0][price_data][unit_amount]', String(Math.round(base * 100)));
   p.set('line_items[0][price_data][product_data][name]', 'Gift: ' + NAMES[service] + ', ' + BEDS[bed]);
+  let li = 1;
   if (extra) {
-    p.set('line_items[1][quantity]', String(extra));
-    p.set('line_items[1][price_data][currency]', 'aud');
-    p.set('line_items[1][price_data][unit_amount]', String(Math.round(EXTRA_BATHROOM * 100)));
-    p.set('line_items[1][price_data][product_data][name]', 'Extra bathroom');
+    p.set('line_items[' + li + '][quantity]', String(extra));
+    p.set('line_items[' + li + '][price_data][currency]', 'aud');
+    p.set('line_items[' + li + '][price_data][unit_amount]', String(Math.round(EXTRA_BATHROOM * 100)));
+    p.set('line_items[' + li + '][price_data][product_data][name]', 'Extra bathroom');
+    li++;
+  }
+  if (extraStoreys) {
+    p.set('line_items[' + li + '][quantity]', String(extraStoreys));
+    p.set('line_items[' + li + '][price_data][currency]', 'aud');
+    p.set('line_items[' + li + '][price_data][unit_amount]', String(Math.round(EXTRA_STOREY * 100)));
+    p.set('line_items[' + li + '][price_data][product_data][name]', 'Extra storey');
   }
   p.set('payment_intent_data[description]', 'Gift clean ' + ref + ' from ' + String(b.name || '').slice(0, 60) + ' for ' + String(b.recipient || '').slice(0, 60));
   p.set('payment_intent_data[metadata][gift_ref]', ref);
