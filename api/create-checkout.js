@@ -2,7 +2,9 @@
 // Builds a Stripe Checkout Session for a gift clean. The price is worked out HERE (not in the browser),
 // so nobody can change the amount. Needs one environment variable in Vercel: STRIPE_SECRET_KEY.
 
-const SITE = 'https://hobartcleaningservices.vercel.app';
+const DEFAULT_SITE = 'https://www.hobartcleaningservicestl.com';
+// Send the buyer back to the same address they started on (the browser saves their gift details per address).
+const ALLOWED = ['https://www.hobartcleaningservicestl.com', 'https://hobartcleaningservicestl.com', 'https://hobartcleaningservices.vercel.app'];
 const EXTRA_BATHROOM = 30.9; // dollars, each extra bathroom
 
 // Gift prices in dollars (same as the table on gift.html)
@@ -37,6 +39,9 @@ module.exports = async (req, res) => {
 
   const included = bed >= 3 ? 2 : 1;
   const extra = Math.max(0, bath - included);
+
+  const origin = String(req.headers.origin || '').replace(/\/$/, '');
+  const SITE = ALLOWED.includes(origin) ? origin : DEFAULT_SITE;
 
   const p = new URLSearchParams();
   p.set('mode', 'payment');
