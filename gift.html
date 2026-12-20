@@ -112,6 +112,7 @@ footer a{color:#dbe8ee;text-decoration:none}footer a:hover{text-decoration:under
 .badge{display:inline-block;background:var(--lemon);color:var(--lemon-ink);font-weight:700;border-radius:999px;padding:.3rem 1rem;margin-bottom:1rem;font-size:.95rem}
 .hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800}
 .hero p{color:#cfe0e6;max-width:34rem;margin:1.1rem 0 1.4rem}
+.dcode{margin:0 0 .9rem}.dcode label{display:block;font-weight:600;font-size:.88rem;margin-bottom:.3rem;color:#0d2530}.dcode input{width:100%;box-sizing:border-box;padding:.7rem .8rem;border:1.5px solid #cdd9df;border-radius:.6rem;font:inherit;text-transform:uppercase}
 .xcode{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .7rem;border:1.5px dashed #c1121f;background:#fff5f5;border-radius:.7rem;padding:.7rem .9rem;margin:1rem 0 .8rem;font-size:.92rem;color:#0d2530}
 .xcode b{background:#c1121f;color:#fff;border-radius:.4rem;padding:.15rem .5rem;font-size:.85rem;letter-spacing:.03em}
 .xcode small{flex-basis:100%;color:#52707f}
@@ -277,6 +278,7 @@ footer a{color:#dbe8ee;text-decoration:none}footer a:hover{text-decoration:under
       <p class="note"><b>Changing the date?</b> Free up to 48 hours before the clean. Call or message <a href="tel:0458283459">0458 283 459</a>. After that a late change fee may apply.</p>
       <p id="err" role="status"></p>
       <div class="xcode"><span>Christmas gift price</span><b>Code XMAS26 applied</b><small>Already included in the price shown. Nothing to enter.</small></div>
+      <div class="dcode"><label for="dc">Discount code</label><input id="dc" type="text" autocomplete="off" autocapitalize="characters" placeholder="Enter a code (optional)"></div>
     <label class="agree"><input type="checkbox" id="agree" required><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></span></label>
       <button class="btn" id="sub" style="width:100%;font-size:1.1rem" type="submit">Continue to secure payment</button>
     </div>
@@ -488,7 +490,7 @@ $('gf').addEventListener('submit',async e=>{
     try{localStorage.setItem('hcsGift',JSON.stringify(o))}catch(x){}
     // The booking is only recorded once Stripe confirms the payment, so it travels with the checkout request.
     const cr=await fetch('/api/create-checkout',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({service:s,bed:+b,bath:$('bath').selectedIndex+1,storeys:+$('sto').value,ref,email:$('em').value.trim(),name:from,phone:$('ph').value.trim(),recipient:rname,testKey:new URLSearchParams(location.search).get('test')||'',booking:data})});
+      body:JSON.stringify({service:s,bed:+b,bath:$('bath').selectedIndex+1,storeys:+$('sto').value,ref,email:$('em').value.trim(),name:from,phone:$('ph').value.trim(),recipient:rname,code:($('dc').value||'').trim(),booking:data})});
     const cj=await cr.json();
     if(cj.url){location.href=cj.url;return}
     throw Object.assign(new Error(cj.error||'checkout'),{server:!!cj.error});
@@ -496,7 +498,6 @@ $('gf').addEventListener('submit',async e=>{
     busy(false);err.textContent=(x&&x.server)?x.message:'Sorry, we couldn’t start the payment. Please try again, or call or text 0458 283 459 and we’ll sort your gift.';$('sub').disabled=false;
   }
 });
-if(new URLSearchParams(location.search).get('test'))document.body.insertAdjacentHTML('afterbegin','<div style="background:#f2c14e;color:#1d2b24;text-align:center;font-weight:700;padding:.6rem 1rem;position:relative;z-index:50">TEST MODE: this gift will charge only 50 cents</div>');
 loadBusy();
 </script>
 </body>
