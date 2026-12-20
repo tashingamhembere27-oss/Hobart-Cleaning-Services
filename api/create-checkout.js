@@ -89,9 +89,12 @@ module.exports = async (req, res) => {
   if (!base) return res.status(400).json({ error: 'Unknown clean or home size' });
   if (!/^GIFT-[A-Z0-9]{6}$/.test(ref)) return res.status(400).json({ error: 'Bad reference' });
 
+  // TEMPORARY 50c test: only works for someone who knows the private key (open gift.html?test=<key>). Remove after testing.
+  const testMode = !!process.env.APPS_PAID_KEY && String(b.testKey || '') === process.env.APPS_PAID_KEY;
+
   const included = bed >= 3 ? 2 : 1;
-  const extra = Math.max(0, bath - included);
-  const extraStoreys = storeys - 1;
+  const extra = testMode ? 0 : Math.max(0, bath - included);
+  const extraStoreys = testMode ? 0 : storeys - 1;
 
   const origin = String(req.headers.origin || '').replace(/\/$/, '');
   const SITE = ALLOWED.includes(origin) ? origin : DEFAULT_SITE;
@@ -103,8 +106,8 @@ module.exports = async (req, res) => {
   p.set('client_reference_id', ref);
   p.set('line_items[0][quantity]', '1');
   p.set('line_items[0][price_data][currency]', 'aud');
-  p.set('line_items[0][price_data][unit_amount]', String(Math.round(base * 100)));
-  p.set('line_items[0][price_data][product_data][name]', 'Gift: ' + NAMES[service] + ', ' + BEDS[bed]);
+  p.set('line_items[0][price_data][unit_amount]', String(testMode ? 50 : Math.round(base * 100)));
+  p.set('line_items[0][price_data][product_data][name]', (testMode ? 'TEST (50c) ' : '') + 'Gift: ' + NAMES[service] + ', ' + BEDS[bed]);
   let li = 1;
   if (extra) {
     p.set('line_items[' + li + '][quantity]', String(extra));
