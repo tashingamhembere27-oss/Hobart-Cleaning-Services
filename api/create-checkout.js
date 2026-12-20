@@ -89,8 +89,12 @@ module.exports = async (req, res) => {
   if (!base) return res.status(400).json({ error: 'Unknown clean or home size' });
   if (!/^GIFT-[A-Z0-9]{6}$/.test(ref)) return res.status(400).json({ error: 'Bad reference' });
 
-  // TEMPORARY 50c test: only works for someone who knows the private key (open gift.html?test=<key>). Remove after testing.
-  const testMode = !!process.env.APPS_PAID_KEY && String(b.testKey || '') === process.env.APPS_PAID_KEY;
+  // Discount code field. XMAS26 is display-only (the Christmas price is already applied).
+  // A private test code, set in Vercel as TEST_CODE, charges 50 cents. Remove TEST_CODE in Vercel to switch it off.
+  const code = String(b.code || '').trim().toUpperCase();
+  const secret = String(process.env.TEST_CODE || '').trim().toUpperCase();
+  const testMode = !!secret && code === secret;
+  if (code && code !== 'XMAS26' && !testMode) return res.status(400).json({ error: "That discount code isn't valid." });
 
   const included = bed >= 3 ? 2 : 1;
   const extra = testMode ? 0 : Math.max(0, bath - included);
