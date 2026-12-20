@@ -250,9 +250,9 @@ footer a{color:#dbe8ee;text-decoration:none}footer a:hover{text-decoration:under
 
       <h3 class="fh">When?</h3>
       <div class="g2">
-        <label>Date<input id="dt" type="date" required></label>
+        <label>Date<input id="dt" type="date" required><span class="note">Gift cleans are booked for January 2027.</span></label>
         <label>Start time
-          <select id="tm"><option>8:00 am</option><option>9:00 am</option><option selected>10:00 am</option><option>11:00 am</option><option>12:00 pm</option><option>1:00 pm</option><option>2:00 pm</option><option>3:00 pm</option><option>4:00 pm</option></select></label>
+          <select id="tm"><option>8:00 am</option><option>9:00 am</option><option selected>10:00 am</option><option>11:00 am</option><option>12:00 pm</option><option>1:00 pm</option><option>2:00 pm</option><option>3:00 pm</option><option>4:00 pm</option></select><span class="note" id="slotmsg" style="color:var(--red)"></span></label>
       </div>
       <label>Anything we should know? (parking, access, pets)<textarea id="nt" rows="3"></textarea></label>
 
@@ -368,12 +368,39 @@ const APPS={url:'https://script.google.com/macros/s/AKfycbyrgNFM8Hb78SoXJUI5UB7c
 const $=id=>document.getElementById(id);
 const money=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
 const XB=30.9,XS=40;
+const GIFT_FROM='2027-01-01',GIFT_TO='2027-01-31';   // gift cleans can only be booked in this window
+/* AVAILABILITY: start times that clash with a job already in the calendar are switched off.
+   The calendar only shares busy blocks (no names or addresses). If it can't be reached, nothing is switched off. */
+const BUFFER_MIN=30;let BUSY=[];
+function hobartMs(d,t){
+  const [y,m,dd]=d.split('-').map(Number),[h,mi]=t.split(':').map(Number),guess=Date.UTC(y,m-1,dd,h,mi);
+  const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'Australia/Hobart',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
+  const off=ts=>{const p=fmt.formatToParts(new Date(ts)).reduce((a,x)=>(a[x.type]=+x.value,a),{});return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-Math.floor(ts/60000)*60000};
+  return guess-off(guess-off(guess));
+}
+function refreshSlots(hours,dateId){
+  const sel=$('tm'),d=$(dateId).value,msg=$('slotmsg');
+  [...sel.options].forEach(o=>{if(!o.dataset.t){o.dataset.t=o.text;o.value=o.text}});
+  let free=0;const buf=BUFFER_MIN*60000;
+  [...sel.options].forEach(o=>{
+    let busy=false;
+    if(d&&BUSY.length){const s=hobartMs(d,to24(o.dataset.t)),e=s+hours*3600000;busy=BUSY.some(b=>s<b.e+buf&&e>b.s-buf)}
+    o.disabled=busy;o.text=o.dataset.t+(busy?' (booked)':'');if(!busy)free++;
+  });
+  if(sel.selectedOptions[0]&&sel.selectedOptions[0].disabled){const f=[...sel.options].find(o=>!o.disabled);if(f)f.selected=true}
+  if(d&&BUSY.length&&!free){msg.textContent='Sorry, that day is fully booked. Please pick another date.';sel.setCustomValidity('That day is fully booked')}
+  else{msg.textContent='';sel.setCustomValidity('')}
+}
+function loadBusy(){
+  fetch(APPS.url+'?action=busy&token='+encodeURIComponent(APPS.token)).then(r=>r.json()).then(j=>{BUSY=(j&&j.busy)||[];render()}).catch(()=>{});
+}
+
 const SV={prem:'Premium house clean',deep:'Spring / deep clean',eol:'End of lease clean'};
 const BD={0:'Studio',1:'1 bedroom',2:'2 bedrooms',3:'3 bedrooms',4:'4 bedrooms'};
 const MINS={prem:{0:2,1:2,2:2.5,3:3,4:4},deep:{0:2.5,1:3.5,2:4.5,3:5.5,4:7}};
 const DZ=[['d1','🎄','Merry Christmas!'],['d5','🎁','Happy Holidays!'],['d4','✨','To a Special Person!'],['d2','💙','Thank You!'],['d3','🎂','Happy Birthday!']];
 const fmtDate=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'}):'';
-{const t=new Date();t.setDate(t.getDate()+1);$('dt').min=t.toISOString().slice(0,10)}
+{const t=new Date();t.setDate(t.getDate()+1);const tm1=t.toISOString().slice(0,10);$('dt').min=tm1>GIFT_FROM?tm1:GIFT_FROM;$('dt').max=GIFT_TO}
 function render(){
   const s=$('svc').value;const eol=s==='eol';
   [...$('bed').options][0].disabled=eol;if(eol&&$('bed').value==='0')$('bed').value='1';
@@ -390,6 +417,7 @@ function render(){
   $('pvcard').className='dz '+z[0];$('pvi').textContent=z[1];$('pvt').textContent=z[2];
   $('pvto').textContent=($('rf').value+' '+$('rl').value).trim();
   $('pvfrom').textContent=($('fn').value+' '+$('ln').value).trim();
+  refreshSlots((MINS[s]&&MINS[s][b])||4,'dt');
   $('pvwhen').textContent=$('dt').value?fmtDate($('dt').value)+', '+$('tm').value:'';
   $('pvmsg').textContent=$('msg').value;
 }
@@ -445,7 +473,7 @@ $('gf').addEventListener('submit',async e=>{
   const whereTxt=$('ad').value.trim()+($('un').value.trim()?' ('+$('un').value.trim()+')':'')+', '+$('sb').value.trim()+' '+$('pc').value.trim();
   const o={ref,remail:$('re').value.trim(),sendLabel:later?new Date($('sat').value).toLocaleString('en-AU',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}):'',recipient:rname,from,what,when:whenTxt,where:whereTxt,msg:$('msg').value.trim(),dz:+document.querySelector('input[name=dz]:checked').value};
   const ph=$('rp').value.replace(/[^\d+]/g,'');
-  const data={token:APPS.token,type:'booking',gift:true,giftref:ref,hp:$('hp').value,
+  const data={type:'booking',gift:true,giftref:ref,hp:$('hp').value,
     summary:'GIFT: '+what+(s==='prem'?', one time':'')+' ($'+total+' paid by '+from+(xn?', includes '+xn+' extra bathroom(s)':'')+(sn?', includes '+sn+' extra storey(s)':'')+')',
     service:SV[s],size:BD[b],frequency:'',price:0,code:ref,
     name:rname,phone:ph,email:$('re').value.trim(),
@@ -457,19 +485,18 @@ $('gf').addEventListener('submit',async e=>{
   $('sub').disabled=true;err.textContent='';busy(true);
   try{
     if($('hp').value)throw 0;
-    await fetch(APPS.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});
     try{localStorage.setItem('hcsGift',JSON.stringify(o))}catch(x){}
-    try{
-      const cr=await fetch('/api/create-checkout',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({service:s,bed:+b,bath:$('bath').selectedIndex+1,storeys:+$('sto').value,ref,email:$('em').value.trim(),name:from,phone:$('ph').value.trim(),recipient:rname})});
-      const cj=await cr.json();
-      if(cj.url){location.href=cj.url;return}
-    }catch(x){}
-    busy(false);$('giftflow').hidden=true;$('pendwrap').hidden=false;$('pendref').textContent=ref;window.scrollTo({top:0,behavior:'smooth'});
+    // The booking is only recorded once Stripe confirms the payment, so it travels with the checkout request.
+    const cr=await fetch('/api/create-checkout',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({service:s,bed:+b,bath:$('bath').selectedIndex+1,storeys:+$('sto').value,ref,email:$('em').value.trim(),name:from,phone:$('ph').value.trim(),recipient:rname,booking:data})});
+    const cj=await cr.json();
+    if(cj.url){location.href=cj.url;return}
+    throw Object.assign(new Error(cj.error||'checkout'),{server:!!cj.error});
   }catch(x){
-    busy(false);err.textContent='Sorry, that didn’t go through. Please call or text 0458 283 459 and we’ll sort your gift.';$('sub').disabled=false;
+    busy(false);err.textContent=(x&&x.server)?x.message:'Sorry, we couldn’t start the payment. Please try again, or call or text 0458 283 459 and we’ll sort your gift.';$('sub').disabled=false;
   }
 });
+loadBusy();
 </script>
 </body>
 </html>
