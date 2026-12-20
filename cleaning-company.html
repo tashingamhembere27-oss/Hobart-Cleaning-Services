@@ -65,7 +65,22 @@ label{display:block;font-weight:600;margin-bottom:1rem}
 input:not([type=checkbox]),textarea,select.f{display:block;width:100%;margin-top:.3rem;padding:.7rem;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:.5rem}
 input:focus,textarea:focus,select.f:focus{border-color:var(--accent)}
 #sent{margin-top:1rem;font-weight:600;color:var(--accent)}
-footer{border-top:1px solid var(--line);padding:1.8rem 0;color:var(--muted);font-size:.95rem}
+footer{background:#0d2530;color:#dbe8ee;margin-top:3rem;font-size:1rem}
+footer a{color:#dbe8ee;text-decoration:none}footer a:hover{text-decoration:underline}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.2rem;padding:3rem 1.25rem 2.4rem}
+.fgrid h4{font:700 1rem "Bricolage Grotesque",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:0 0 1rem}
+.fgrid ul{list-style:none;margin:0;padding:0}.fgrid li{margin:.55rem 0}
+.fbrand .flogo{font:800 1.5rem "Bricolage Grotesque",sans-serif;color:#fff}
+.fbrand .flogo span{background:#f2c14e;color:#1d2b24;padding:0 .3em;border-radius:.3em;margin-right:.15em}
+.fbrand .tag{color:#8fc3e3;margin:.3rem 0 1.1rem}
+.fbrand p{margin:.35rem 0}
+.fbtn{display:inline-block;background:#f9e94e;color:#0d2530!important;font-weight:700;border-radius:2rem;padding:.8rem 1.5rem;margin-top:1rem}
+.fbtn:hover{text-decoration:none!important;filter:brightness(.96)}
+.fcall{display:inline-flex;align-items:center;gap:.5rem;background:#f9e94e;color:#0d2530!important;font-weight:700;border-radius:2rem;padding:.55rem 1.1rem;margin-top:.6rem}
+.fbar{background:#17384a;text-align:center;padding:.9rem 1rem;font-size:.92rem}
+.fbar2{background:#0d2530;border-top:1px solid #1e4357;text-align:center;padding:1rem 1rem;font-size:.9rem;color:#b9ced8}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr}}
 @media (max-width:760px){.hero,.contact,.services,.steps{grid-template-columns:1fr}.incl{columns:1}nav a:not(.btn){display:none}.hero{padding-top:1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -231,7 +246,45 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
   <p><a class="btn" href="tel:0458283459">Call 0458 283 459</a></p>
 </div></section>
 
-<footer><div class="wrap">🎄 Merry Christmas from all of us · © 2026 Hobart Cleaning Services · Hobart, Tasmania · We travel to you · Open 7 days, 8am–8pm</div></footer>
+<footer>
+<div class="wrap fgrid">
+  <div class="fbrand">
+    <div class="flogo"><span>Hobart</span>Cleaning Services</div>
+    <p class="tag">We travel to you</p>
+    <p>Tassie owned and run, Hobart, Tasmania</p>
+    <p>Open 7 days, 8am–8pm</p>
+    <p><a href="tel:0458283459">📞 0458 283 459</a></p>
+    <a class="fbtn" href="book.html">Book online anytime</a>
+  </div>
+  <div>
+    <h4>Services</h4>
+    <ul>
+      <li><a href="index.html#prices">Premium house clean</a></li>
+      <li><a href="index.html#prices">Spring / deep clean</a></li>
+      <li><a href="index.html#prices">End of lease clean</a></li>
+      <li><a href="gift.html">Gift a clean</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Quick links</h4>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#prices">Prices</a></li>
+      <li><a href="book.html">Book a clean</a></li>
+      <li><a href="gift.html">Gift a clean</a></li>
+      <li><a href="terms.html">Terms &amp; Conditions</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Get in touch</h4>
+    <p>Bookings online 24/7.<br>Call or text any time between 8am and 8pm.</p>
+    <a class="fcall" href="tel:0458283459">📞 Call 0458 283 459</a>
+  </div>
+</div>
+<div class="fbar">Proudly serving Hobart and surrounds, Tasmania</div>
+<div class="fbar2">🎄 Merry Christmas from all of us · © 2026 Hobart Cleaning Services · <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms and Conditions</a> | <a href="sitemap.xml">Sitemap</a></div>
+</footer>
 
 
 
