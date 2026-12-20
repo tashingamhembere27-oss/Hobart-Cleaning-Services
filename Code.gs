@@ -3,13 +3,30 @@
 
 const SECRET = 'hcs-2815c361ca0e8eba';   // must match the token on the website
 const TZ = 'Australia/Hobart';
+// Only the payment webhook (api/stripe-webhook.js) knows this key, so gifts can only be recorded after Stripe confirms payment.
+// It must match the APPS_PAID_KEY setting in Vercel.
+const PAID_KEY = 'paid-017d367a159f751f0db5bee7cdf25c56';
 
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'busy') return busyTimes_(e.parameter.token);
   return ContentService.createTextOutput('Hobart Cleaning Services booking endpoint is running.');
+}
+
+// Shares only the busy blocks of your calendar (start and end, no names or addresses) so the website can hide times
+// that are already taken. All-day events are ignored: to block a day off, add a timed event, e.g. 8am to 8pm "Unavailable".
+function busyTimes_(token) {
+  if (token !== SECRET) return ContentService.createTextOutput(JSON.stringify({ error: 'forbidden' })).setMimeType(ContentService.MimeType.JSON);
+  const from = new Date(), to = new Date(from.getTime() + 200 * 24 * 3600 * 1000);
+  const busy = CalendarApp.getDefaultCalendar().getEvents(from, to)
+    .filter(ev => !ev.isAllDayEvent())
+    .map(ev => ({ s: ev.getStartTime().getTime(), e: ev.getEndTime().getTime() }));
+  return ContentService.createTextOutput(JSON.stringify({ busy: busy })).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
   let raw = '';
+  const giftLock = LockService.getScriptLock();
+  let giftLocked = false;
   try {
     raw = e.postData.contents;
     const d = JSON.parse(raw);
@@ -24,9 +41,14 @@ function doPost(e) {
 
     // Gift booking from gift.html: paid for by someone else through Stripe, so it is invoiced at $0.
     const isGift = d.gift === true;
+    if (isGift) {
+      if (d.paidKey !== PAID_KEY) return reply('forbidden');     // gifts only come from the Stripe webhook
+      giftLock.waitLock(25000); giftLocked = true;
+      if (giftExists_(s('giftref'))) { giftLock.releaseLock(); giftLocked = false; return reply('ok'); }   // Stripe retried: already recorded
+    }
     const giftNote = isGift
-      ? '🎁 GIFT ' + s('giftref') + ' from ' + s('buyer') + ' (' + s('buyerPhone') + ', ' + s('buyerEmail') + '). Paid through Stripe: $' + (Number(d.giftPaid) || '?')
-        + '. Confirm the payment arrived (Stripe shows ' + s('giftref') + '), then set Status to Paid in the Gifts tab (that also emails the gift to the recipient). Invoice at $0.'
+      ? '🎁 GIFT ' + s('giftref') + ' from ' + s('buyer') + ' (' + s('buyerPhone') + ', ' + s('buyerEmail') + '). PAID through Stripe: $' + (Number(d.giftPaid) || '?')
+        + '. The gift email and PDF go to the recipient automatically at the chosen send time. Invoice at $0.'
         + (s('cardMessage') ? ' Card: "' + s('cardMessage') + '".' : '')
       : '';
 
@@ -68,18 +90,20 @@ function doPost(e) {
       if (isGift) {
         giftSheet().appendRow([new Date(), s('giftref'), s('buyer'), s('buyerPhone'), s('buyerEmail'), s('name'), s('email'),
           s('date') + ' ' + s('time'), s('giftWhat') || s('summary'), Number(d.giftPaid) || '', s('cardDesign'), s('cardMessage'), s('sendAt'),
-          s('address') + (s('unit') ? ' (' + s('unit') + ')' : '') + ', ' + s('postcode'), 'Awaiting payment', '']);
+          s('address') + (s('unit') ? ' (' + s('unit') + ')' : '') + ', ' + s('postcode'), 'Paid', '']);
       }
     } catch (sheetErr) { sheetUrl = 'Sheet failed: ' + sheetErr; }
 
     MailApp.sendEmail({
       to: Session.getEffectiveUser().getEmail(),
-      subject: (clash ? '⚠ Clash with an existing event: ' : '') + (isGift ? '🎁 Gift clean (check Stripe payment): ' : 'New booking request: ') + s('name'),
+      subject: (clash ? '⚠ Clash with an existing event: ' : '') + (isGift ? '🎁 Gift clean PAID: ' : 'New booking request: ') + s('name'),
       body: description + '\n\nStart: ' + Utilities.formatDate(start, TZ, 'EEE d MMM yyyy, h:mm a')
         + (sheetUrl ? '\n\nBookings sheet: ' + sheetUrl : '')
     });
+    if (giftLocked) { giftLock.releaseLock(); giftLocked = false; try { sendDueGifts(); } catch (mailErr) {} }   // send the gift email now if it's due
     return reply('ok');
   } catch (err) {
+    if (giftLocked) { try { giftLock.releaseLock(); } catch (x) {} }
     // Never lose a booking: email the raw request if anything went wrong.
     try {
       MailApp.sendEmail({
@@ -90,6 +114,13 @@ function doPost(e) {
     } catch (ignore) {}
     return reply('error');
   }
+}
+
+function giftExists_(ref) {
+  if (!ref) return false;
+  const rows = giftSheet().getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) if (String(rows[i][GC.ref]) === ref) return true;
+  return false;
 }
 
 const HEADERS = ['Received','Name','Phone','Email','Address','Postcode','Date','Time','Service','Size',
