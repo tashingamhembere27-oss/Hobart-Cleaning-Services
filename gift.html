@@ -226,6 +226,11 @@ footer a{color:#dbe8ee;text-decoration:none}footer a:hover{text-decoration:under
           <select id="bath"><option>1 bathroom</option><option>2 bathrooms</option><option>3 bathrooms</option><option>4+ bathrooms</option></select>
           <span class="note" id="bnote"></span></label>
       </div>
+      <div class="g2">
+        <label>Storeys
+          <select id="sto"><option value="1">1 storey</option><option value="2">2 storeys</option><option value="3">3 or more storeys</option></select>
+          <span class="note">Each extra storey is $40.</span></label>
+      </div>
 
       <h3 class="fh">Who is getting the clean?</h3>
       <div class="g2">
@@ -362,7 +367,7 @@ const APPS={url:'https://script.google.com/macros/s/AKfycbyrgNFM8Hb78SoXJUI5UB7c
 /* ==================== */
 const $=id=>document.getElementById(id);
 const money=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
-const XB=30.9;
+const XB=30.9,XS=40;
 const SV={prem:'Premium house clean',deep:'Spring / deep clean',eol:'End of lease clean'};
 const BD={0:'Studio',1:'1 bedroom',2:'2 bedrooms',3:'3 bedrooms',4:'4 bedrooms'};
 const MINS={prem:{0:2,1:2,2:2.5,3:3,4:4},deep:{0:2.5,1:3.5,2:4.5,3:5.5,4:7}};
@@ -374,11 +379,13 @@ function render(){
   [...$('bed').options][0].disabled=eol;if(eol&&$('bed').value==='0')$('bed').value='1';
   const b=$('bed').value,p0=D[s][b],g0=G[s][b];
   const incl=+b>=3?2:1,xn=Math.max(0,$('bath').selectedIndex+1-incl),xb=Math.round(xn*XB*100)/100;
-  const p=Math.round((p0+xb)*100)/100,g=Math.round((g0+xb)*100)/100;
+  const sn=Math.max(0,+$('sto').value-1),xs=sn*XS,xt=Math.round((xb+xs)*100)/100;
+  const p=Math.round((p0+xt)*100)/100,g=Math.round((g0+xt)*100)/100;
   $('pvprice').textContent=money(g);$('pvwas').hidden=g>=p;$('pvwas').textContent=money(p);
   $('pvwhat').textContent=SV[s]+', '+BD[b]+(s==='prem'?', one time':'');
   $('bnote').textContent='Price includes '+incl+' bathroom'+(incl>1?'s':'')+'. Each extra bathroom is $30.90.';
-  $('pvxb').hidden=!xn;$('pvxb').textContent=xn?'Includes '+xn+' extra bathroom'+(xn>1?'s':'')+' at $30.90 each.':'';
+  const xparts=[];if(xn)xparts.push(xn+' extra bathroom'+(xn>1?'s':'')+' at $30.90 each');if(sn)xparts.push(sn+' extra storey'+(sn>1?'s':'')+' at $40 each');
+  $('pvxb').hidden=!xparts.length;$('pvxb').textContent=xparts.length?'Includes '+xparts.join(' and ')+'.':'';
   const z=DZ[+document.querySelector('input[name=dz]:checked').value];
   $('pvcard').className='dz '+z[0];$('pvi').textContent=z[1];$('pvt').textContent=z[2];
   $('pvto').textContent=($('rf').value+' '+$('rl').value).trim();
@@ -386,7 +393,7 @@ function render(){
   $('pvwhen').textContent=$('dt').value?fmtDate($('dt').value)+', '+$('tm').value:'';
   $('pvmsg').textContent=$('msg').value;
 }
-['svc','bed','bath','dt','tm'].forEach(i=>$(i).addEventListener('change',render));
+['svc','bed','bath','sto','dt','tm'].forEach(i=>$(i).addEventListener('change',render));
 ['rf','rl','fn','ln','msg'].forEach(i=>$(i).addEventListener('input',render));
 document.querySelectorAll('input[name=dz]').forEach(i=>i.addEventListener('change',render));
 document.querySelectorAll('input[name=sm]').forEach(i=>i.addEventListener('change',()=>{const l=document.querySelector('input[name=sm]:checked').value==='later';$('sendwrap').hidden=!l;$('sat').required=l;if(l&&!$('sat').value){const d=new Date(Date.now()+3600e3);d.setMinutes(0,0,0);const p=n=>String(n).padStart(2,'0');$('sat').value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':00'}}));
@@ -430,15 +437,16 @@ $('gf').addEventListener('submit',async e=>{
   if(later&&new Date($('sat').value)<=new Date()){err.textContent='Pick a send time in the future, or choose Send now.';$('sat').focus();return}
   const s=$('svc').value,b=$('bed').value,ref=newRef();
   const incl=+b>=3?2:1,xn=Math.max(0,$('bath').selectedIndex+1-incl);
-  const total=Math.round((G[s][b]+xn*XB)*100)/100;
-  const what=SV[s]+' ('+BD[b].toLowerCase()+', '+$('bath').value+')';
+  const sn=Math.max(0,+$('sto').value-1);
+  const total=Math.round((G[s][b]+xn*XB+sn*XS)*100)/100;
+  const what=SV[s]+' ('+BD[b].toLowerCase()+', '+$('bath').value+(sn?', '+$('sto').selectedOptions[0].text:'')+')';
   const rname=($('rf').value+' '+$('rl').value).trim(),from=($('fn').value+' '+$('ln').value).trim();
   const whenTxt=fmtDate($('dt').value)+' at '+$('tm').value;
   const whereTxt=$('ad').value.trim()+($('un').value.trim()?' ('+$('un').value.trim()+')':'')+', '+$('sb').value.trim()+' '+$('pc').value.trim();
   const o={ref,remail:$('re').value.trim(),sendLabel:later?new Date($('sat').value).toLocaleString('en-AU',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}):'',recipient:rname,from,what,when:whenTxt,where:whereTxt,msg:$('msg').value.trim(),dz:+document.querySelector('input[name=dz]:checked').value};
   const ph=$('rp').value.replace(/[^\d+]/g,'');
   const data={token:APPS.token,type:'booking',gift:true,giftref:ref,hp:$('hp').value,
-    summary:'GIFT: '+what+(s==='prem'?', one time':'')+' ($'+total+' paid by '+from+(xn?', includes '+xn+' extra bathroom(s)':'')+')',
+    summary:'GIFT: '+what+(s==='prem'?', one time':'')+' ($'+total+' paid by '+from+(xn?', includes '+xn+' extra bathroom(s)':'')+(sn?', includes '+sn+' extra storey(s)':'')+')',
     service:SV[s],size:BD[b],frequency:'',price:0,code:ref,
     name:rname,phone:ph,email:$('re').value.trim(),
     address:$('ad').value.trim()+', '+$('sb').value.trim(),unit:$('un').value.trim(),postcode:$('pc').value.trim(),
@@ -453,7 +461,7 @@ $('gf').addEventListener('submit',async e=>{
     try{localStorage.setItem('hcsGift',JSON.stringify(o))}catch(x){}
     try{
       const cr=await fetch('/api/create-checkout',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({service:s,bed:+b,bath:$('bath').selectedIndex+1,ref,email:$('em').value.trim(),name:from,phone:$('ph').value.trim(),recipient:rname})});
+        body:JSON.stringify({service:s,bed:+b,bath:$('bath').selectedIndex+1,storeys:+$('sto').value,ref,email:$('em').value.trim(),name:from,phone:$('ph').value.trim(),recipient:rname})});
       const cj=await cr.json();
       if(cj.url){location.href=cj.url;return}
     }catch(x){}
