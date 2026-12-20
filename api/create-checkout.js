@@ -14,6 +14,45 @@ const PRICES = {
   deep: { 0: 145, 1: 145, 2: 187, 3: 228, 4: 290 },
   eol: { 1: 277, 2: 346, 3: 414, 4: 621 },
 };
+// The booking details ride along inside the Stripe session (as metadata). The booking is only written to the
+// calendar and sheet by api/stripe-webhook.js once Stripe confirms the payment.
+const CHUNK = 450;
+const MAX_CHUNKS = 40;
+function cleanBooking(src, ref) {
+  const out = {};
+  const keep = ['summary','service','size','frequency','name','phone','email','address','unit','postcode','date','time','home',
+    'notes','recipientEmail','sendAt','giftWhat','buyer','buyerPhone','buyerEmail','cardMessage','cardDesign'];
+  for (const k of keep) out[k] = String(src[k] == null ? '' : src[k]).slice(0, k === 'notes' || k === 'cardMessage' ? 800 : 300);
+  out.hours = Math.min(Math.max(Number(src.hours) || 3, 1), 12);
+  out.price = 0; out.code = ref; out.extras = ''; out.parking = ''; out.waitlist = false;
+  out.type = 'booking'; out.gift = true; out.giftref = ref;
+  return out;
+}
+
+const GIFT_FROM = '2027-01-01', GIFT_TO = '2027-01-31'; // gift cleans can only be booked in this window
+const APPS_URL = 'https://script.google.com/macros/s/AKfycbyrgNFM8Hb78SoXJUI5UB7cyWppwiwVR_qr7QuLyn7TY5YYcu9nMZ8WRc0_F9FCkIp1/exec';
+const APPS_TOKEN = 'hcs-2815c361ca0e8eba';
+const BUFFER_MIN = 30;
+
+// Epoch ms for a wall-clock date and time in Hobart.
+function hobartMs(d, t) {
+  const [y, m, dd] = d.split('-').map(Number), [h, mi] = t.split(':').map(Number), guess = Date.UTC(y, m - 1, dd, h, mi);
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Australia/Hobart', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+  const off = ts => { const p = fmt.formatToParts(new Date(ts)).reduce((a, x) => (a[x.type] = +x.value, a), {}); return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(ts / 60000) * 60000; };
+  return guess - off(guess - off(guess));
+}
+
+// True if the calendar says that time is already taken. If the calendar can't be reached we let it through
+// (the booking is then flagged as a clash in the calendar instead).
+async function slotTaken(date, time, hours) {
+  try {
+    const r = await fetch(APPS_URL + '?action=busy&token=' + encodeURIComponent(APPS_TOKEN));
+    const j = await r.json();
+    const s = hobartMs(date, time), e = s + hours * 3600000, buf = BUFFER_MIN * 60000;
+    return (j.busy || []).some(x => s < x.e + buf && e > x.s - buf);
+  } catch (err) { return false; }
+}
+
 const NAMES = { prem: 'Premium house clean', deep: 'Spring / deep clean', eol: 'End of lease clean' };
 const BEDS = { 0: 'Studio', 1: '1 bedroom', 2: '2 bedrooms', 3: '3 bedrooms', 4: '4 bedrooms' };
 
@@ -34,6 +73,17 @@ module.exports = async (req, res) => {
   const storeys = Math.min(Math.max(Math.floor(Number(b.storeys) || 1), 1), 3);
   const ref = String(b.ref || '');
   const email = String(b.email || '').trim();
+
+  const booking = b.booking && typeof b.booking === 'object' ? b.booking : null;
+  if (!booking) return res.status(400).json({ error: 'Missing booking details' });
+  if (booking.hp) return res.status(400).json({ error: 'Rejected' });
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(booking.date || '')) || booking.date < GIFT_FROM || booking.date > GIFT_TO)
+    return res.status(400).json({ error: 'Gift cleans are booked for January 2027. Please pick a date in January.' });
+  const tm = String(booking.time || '');
+  if (!/^\d{2}:\d{2}$/.test(tm)) return res.status(400).json({ error: 'Bad time' });
+  if (await slotTaken(booking.date, tm, Math.min(Math.max(Number(booking.hours) || 3, 1), 12)))
+    return res.status(409).json({ error: 'Sorry, that time has just been taken. Please pick another time.' });
 
   const base = PRICES[service] && PRICES[service][bed];
   if (!base) return res.status(400).json({ error: 'Unknown clean or home size' });
@@ -71,6 +121,11 @@ module.exports = async (req, res) => {
   }
   p.set('payment_intent_data[description]', 'Gift clean ' + ref + ' from ' + String(b.name || '').slice(0, 60) + ' for ' + String(b.recipient || '').slice(0, 60));
   p.set('payment_intent_data[metadata][gift_ref]', ref);
+  p.set('metadata[gift_ref]', ref);
+  const json = JSON.stringify(cleanBooking(booking, ref));
+  const chunks = json.match(new RegExp('[\\s\\S]{1,' + CHUNK + '}', 'g')) || [];
+  if (chunks.length > MAX_CHUNKS) return res.status(400).json({ error: 'Booking details too long' });
+  chunks.forEach((part, i) => p.set('metadata[b' + i + ']', part));
 
   try {
     // Make a Stripe customer with the buyer's name, email and mobile so they show on the payment and receipt.
