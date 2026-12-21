@@ -145,8 +145,8 @@ footer a{color:#dbe8ee;text-decoration:none}footer a:hover{text-decoration:under
       <div class="lbl">Frequency</div>
       <div class="pills" id="freq">
         <label><input type="radio" name="f" value="o" checked><span>One time</span></label>
-        <label><input type="radio" name="f" value="w"><span>Every week 10% off</span></label>
-        <label><input type="radio" name="f" value="f"><span>Every 2 weeks 5% off</span></label>
+        <label><input type="radio" name="f" value="w"><span>Every week, 10% off after the first clean</span></label>
+        <label><input type="radio" name="f" value="f"><span>Every 2 weeks, 5% off after the first clean</span></label>
         <label><input type="radio" name="f" value="m"><span>Every 4 weeks</span></label>
       </div>
     </div>
@@ -249,6 +249,7 @@ footer a{color:#dbe8ee;text-decoration:none}footer a:hover{text-decoration:under
     <div class="sr"><span>Date</span><b id="s_dt">Not chosen</b></div>
     <div class="sr"><span>Minimum time</span><b id="s_min"></b></div>
     <div class="tot"><span id="plabel">Total</span><span><s id="was" hidden></s> <b id="price">$0</b></span></div>
+    <p class="note" id="recur" hidden style="margin:.4rem 0 0;font-weight:600;color:#0d2530"></p>
     <div class="codebox"><input id="code" placeholder="Discount code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Discount code"><button type="button" class="btn alt sm" id="applycode">Apply</button></div>
     <p class="note" id="codemsg" role="status"></p>
   </div>
@@ -312,7 +313,7 @@ const MINS={prem:{0:2,1:2,2:2.5,3:3,4:4},deep:{0:2.5,1:3.5,2:4.5,3:5.5,4:7}};
 const XB=30.9,XS=40;
 /* AVAILABILITY: start times that clash with a job already in the calendar are switched off.
    The calendar only shares busy blocks (no names or addresses). If it can't be reached, nothing is switched off. */
-const BUFFER_MIN=30;let BUSY=[];
+const BUFFER_MIN=30,NOTICE_H=48;let BUSY=[];
 function hobartMs(d,t){
   const [y,m,dd]=d.split('-').map(Number),[h,mi]=t.split(':').map(Number),guess=Date.UTC(y,m-1,dd,h,mi);
   const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'Australia/Hobart',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
@@ -325,11 +326,12 @@ function refreshSlots(hours,dateId){
   let free=0;const buf=BUFFER_MIN*60000;
   [...sel.options].forEach(o=>{
     let busy=false;
-    if(d&&BUSY.length){const s=hobartMs(d,to24(o.dataset.t)),e=s+hours*3600000;busy=BUSY.some(b=>s<b.e+buf&&e>b.s-buf)}
-    o.disabled=busy;o.text=o.dataset.t+(busy?' (booked)':'');if(!busy)free++;
+    let soon=false;
+    if(d){const s=hobartMs(d,to24(o.dataset.t)),e=s+hours*3600000;soon=s<Date.now()+NOTICE_H*3600000;if(BUSY.length)busy=BUSY.some(b=>s<b.e+buf&&e>b.s-buf)}
+    o.disabled=busy||soon;o.text=o.dataset.t+(soon?' (too soon)':busy?' (booked)':'');if(!busy&&!soon)free++;
   });
   if(sel.selectedOptions[0]&&sel.selectedOptions[0].disabled){const f=[...sel.options].find(o=>!o.disabled);if(f)f.selected=true}
-  if(d&&BUSY.length&&!free){msg.textContent='Sorry, that day is fully booked. Please pick another date.';sel.setCustomValidity('That day is fully booked')}
+  if(d&&!free){const early=[...sel.options].every(o=>o.text.includes('(too soon)')||o.disabled&&!o.text.includes('(booked)'));msg.textContent=early?'We need at least 48 hours’ notice. Please pick a later date.':'Sorry, that day is fully booked. Please pick another date.';sel.setCustomValidity(early?'Please pick a date at least 48 hours away':'That day is fully booked')}
   else{msg.textContent='';sel.setCustomValidity('')}
 }
 function loadBusy(){
@@ -352,7 +354,7 @@ const freq=()=>document.querySelector('input[name=f]:checked').value;
 const extras=()=>[...document.querySelectorAll('input[name=x]:checked')].map(i=>i.value);
 
 function discOf(p,s){const d=applied&&DISCOUNTS[applied];if(!d)return 0;if(d.services&&!d.services.includes(s))return 0;
-  if(d.type==='base'){const b=$('bed').value,f=s==='prem'?freq():'o';return Math.max(0,p-(s==='prem'?DBASE.prem[b][f]:DBASE[s][b]))}
+  if(d.type==='base'){const b=$('bed').value,f='o';return Math.max(0,p-(s==='prem'?DBASE.prem[b][f]:DBASE[s][b]))}
   return d.type==='percent'?Math.round(p*d.value/100):Math.min(p,d.value)}
 function applyCode(v){
   const c=(v||'').trim().toUpperCase();$('code').value=c;
@@ -369,7 +371,8 @@ function render(){
   if(eol&&$('bed').value==='0')$('bed').value='1';
   $('freqwrap').hidden=s!=='prem';$('s_frow').hidden=s!=='prem';
   const b=$('bed').value,f=s==='prem'?freq():'o';
-  const p=s==='prem'?D.prem[b][f]:D[s][b];
+  const p=s==='prem'?D.prem[b].o:D[s][b];
+  const rec0=(s==='prem'&&f!=='o')?(applied&&DISCOUNTS[applied]&&DISCOUNTS[applied].type==='base'?DBASE.prem[b][f]:D.prem[b][f]):0;
   const incl=+b>=3?2:1,nb=+$('bath').value,xn=Math.max(0,nb-incl),xb=Math.round(xn*XB*100)/100;
   $('bnote').textContent='Price includes '+incl+' bathroom'+(incl>1?'s':'')+'. Each extra bathroom is $30.90.';
   $('s_xbrow').hidden=!xn;$('s_xb').textContent=xn?(xn+' × $30.90 = '+money(xb)):'';
@@ -379,7 +382,9 @@ function render(){
   const off=discOf(p,s),fin=Math.round((p-off+xb+xx+xsv)*100)/100;
   $('price').textContent=(s==='prem'?'':'From ')+money(fin);
   $('was').hidden=!off;$('was').textContent=off?money(Math.round((p+xb+xx+xsv)*100)/100):'';
-  $('plabel').textContent=s==='prem'?(f==='o'?'Total':'Per clean'):'Estimated total';
+  const recur=rec0?Math.round((rec0+xb+xsv)*100)/100:0;
+  $('recur').hidden=!recur;$('recur').textContent=recur?'Then '+money(recur)+' per clean from your second clean ('+FQ[f].toLowerCase()+').':'';
+  $('plabel').textContent=s==='prem'?(f==='o'?'Total':'First clean'):'Estimated total';
   if(applied){const d=DISCOUNTS[applied];$('codemsg').textContent=off?'Code '+applied+' applied: '+(d.label||'discount')+'.':'This code doesn’t apply to the selected service.'}
   const m=MINS[s]&&MINS[s][b];
   const bt=$('bath').selectedOptions[0].text,st=$('sto').selectedOptions[0].text;$('s_bath').textContent=bt;$('s_sto').textContent=st;
@@ -388,8 +393,8 @@ function render(){
   const x=xl;$('s_x').textContent=x.length?x.map(v=>v+' ($'+XP[v]+')').join(', '):'None';
   const d=$('dt1').value;
   $('s_dt').textContent=d?new Date(d+'T00:00:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})+', '+$('tm').value:'Not chosen';
-  cur={home:bt+', '+st,text:SV[s]+', '+BD[b]+(s==='prem'?', '+FQ[f]:'')+' — '+(s==='prem'?'':'from ')+money(fin)+(xn?' (includes '+xn+' extra bathroom'+(xn>1?'s':'')+')':'')+(sn?' (includes '+sn+' extra storey'+(sn>1?'s':'')+')':'')+(xx?' (includes extras: '+xl.join(', ')+')':'')+(off?' (code '+applied+' applied, was '+money(Math.round((p+xb+xx+xsv)*100)/100)+')':''),
-    svc:SV[s],size:BD[b],freq:(s==='prem'?FQ[f]:''),price:fin,code:(off?applied:''),mins:m};
+  cur={home:bt+', '+st,text:SV[s]+', '+BD[b]+(s==='prem'?', '+FQ[f]+(recur?' (first clean '+money(fin)+', then '+money(recur)+' per clean)':''):'')+' — '+(s==='prem'?'':'from ')+money(fin)+(xn?' (includes '+xn+' extra bathroom'+(xn>1?'s':'')+')':'')+(sn?' (includes '+sn+' extra storey'+(sn>1?'s':'')+')':'')+(xx?' (includes extras: '+xl.join(', ')+')':'')+(off?' (code '+applied+' applied, was '+money(Math.round((p+xb+xx+xsv)*100)/100)+')':''),
+    svc:SV[s],size:BD[b],freq:(s==='prem'?FQ[f]+(recur?' (then '+money(recur)+' per clean)':''):''),recurring:recur,price:fin,code:(off?applied:''),mins:m};
   refreshSlots(m||({prem:2,deep:3,eol:4})[s],'dt1');
 }
 ['svc','bed','bath','sto','tm','dt1'].forEach(i=>$(i).addEventListener('change',render));
@@ -404,7 +409,7 @@ $('code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
   if(['prem','deep','eol'].includes(q.get('s')))$('svc').value=q.get('s');
   if(/^[0-4]$/.test(q.get('b')||''))$('bed').value=q.get('b');
   const f=document.querySelector('input[name=f][value="'+(q.get('f')||'o')+'"]');if(f)f.checked=true;
-  const t=new Date();t.setDate(t.getDate()+1);$('dt1').min=t.toISOString().slice(0,10);
+  const t=new Date(Date.now()+NOTICE_H*3600000);$('dt1').min=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Hobart'}).format(t);
   applyCode(q.has('c')?q.get('c'):(q.has('s')?'':'XMAS26'));
 })();
 
