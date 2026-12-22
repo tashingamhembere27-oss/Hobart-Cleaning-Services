@@ -111,6 +111,13 @@ footer a{color:#dbe8ee;text-decoration:none}footer a:hover{text-decoration:under
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zx916di4e3");
+</script>
 </head>
 <body>
 <div class="lights" aria-hidden="true"></div>
@@ -176,6 +183,7 @@ footer a{color:#dbe8ee;text-decoration:none}footer a:hover{text-decoration:under
       <label><input type="checkbox" name="x" value="Garage"><span><i>🚗</i>Garage · $40</span></label>
       <label><input type="checkbox" name="x" value="Balcony"><span><i>🪟</i>Balcony · $30</span></label>
       <label><input type="checkbox" name="x" value="Oven / stove clean"><span><i>🍳</i>Oven / stove clean · $40</span></label>
+      <label><input type="checkbox" name="x" value="Exterior windows"><span><i>🧽</i>Exterior windows · $60</span></label>
     </div>
   </div>
 
@@ -276,17 +284,12 @@ footer a{color:#dbe8ee;text-decoration:none}footer a:hover{text-decoration:under
   </div>
   <div>
     <h4>Services</h4>
-    <ul>
-      <li><a href="index.html#prices">Premium house clean</a></li>
-      <li><a href="index.html#prices">Spring / deep clean</a></li>
-      <li><a href="index.html#prices">End of lease clean</a></li>
-      <li><a href="gift.html">Gift a clean</a></li>
-    </ul>
+    <ul><li><a href="premium-clean.html">Premium house clean</a></li><li><a href="deep-clean.html">Spring / deep clean</a></li><li><a href="end-of-lease-clean.html">End of lease clean</a></li><li><a href="commercial-cleaning.html">Commercial cleaning</a></li><li><a href="gift.html">Gift a clean</a></li></ul>
   </div>
   <div>
     <h4>Quick links</h4>
     <ul>
-      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li>
       <li><a href="index.html#prices">Prices</a></li>
       <li><a href="book.html">Book a clean</a></li>
       <li><a href="gift.html">Gift a clean</a></li>
@@ -338,7 +341,8 @@ function loadBusy(){
   fetch(APPS.url+'?action=busy&token='+encodeURIComponent(APPS.token)).then(r=>r.json()).then(j=>{BUSY=(j&&j.busy)||[];render()}).catch(()=>{});
 }
 
-const XP={'Garage':40,'Balcony':30,'Oven / stove clean':40};
+const XP={'Garage':40,'Balcony':30,'Oven / stove clean':40,'Exterior windows':60};
+const INCLUDED={deep:['Oven / stove clean'],eol:['Oven / stove clean']};
 const DISCOUNTS={XMAS26:{type:'base',label:'Christmas prices'}};
 const APPS={url:'https://script.google.com/macros/s/AKfycbyrgNFM8Hb78SoXJUI5UB7cyWppwiwVR_qr7QuLyn7TY5YYcu9nMZ8WRc0_F9FCkIp1/exec',token:'hcs-2815c361ca0e8eba'};
 /* ADDRESS AUTOCOMPLETE (Google Places): paste your Google Maps API key between the quotes.
@@ -376,6 +380,8 @@ function render(){
   const incl=+b>=3?2:1,nb=+$('bath').value,xn=Math.max(0,nb-incl),xb=Math.round(xn*XB*100)/100;
   $('bnote').textContent='Price includes '+incl+' bathroom'+(incl>1?'s':'')+'. Each extra bathroom is $30.90.';
   $('s_xbrow').hidden=!xn;$('s_xb').textContent=xn?(xn+' × $30.90 = '+money(xb)):'';
+  const inc=INCLUDED[s]||[];
+  document.querySelectorAll('input[name=x]').forEach(i=>{const on=inc.includes(i.value);if(on)i.checked=false;i.disabled=on;const sp=i.nextElementSibling;if(sp){if(!sp.dataset.t)sp.dataset.t=sp.innerHTML;sp.innerHTML=on?sp.dataset.t.replace(/ · \$\d+/,' · included'):sp.dataset.t;sp.style.opacity=on?'.55':''}});
   const xl=extras(),xx=xl.reduce((a,v)=>a+(XP[v]||0),0);
   const sn=Math.max(0,+$('sto').value-1),xsv=Math.round(sn*XS*100)/100;
   $('s_xsrow').hidden=!sn;$('s_xs').textContent=sn?(sn+' × $40 = '+money(xsv)):'';

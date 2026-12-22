@@ -139,6 +139,13 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zx916di4e3");
+</script>
 </head>
 <body>
 <div class="lights" aria-hidden="true"></div>
@@ -146,7 +153,7 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
 <div class="wrap">
 <header>
   <a class="logo" href="#top"><span>Hobart</span>Cleaning Services</a>
-  <nav><a href="#services">Services</a><a href="#prices">Prices</a><a href="#contact">Contact</a><a href="book.html" class="btn">Book now</a></nav>
+  <nav><a href="#services">Services</a><a href="about.html">About us</a><a href="#prices">Prices</a><a href="#contact">Contact</a><a href="book.html" class="btn">Book now</a></nav>
 </header>
 
 <main id="top">
@@ -164,10 +171,11 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
     <div class="row"><label for="bed">Size of home</label>
       <select id="bed"><option value="0">Studio</option><option value="1">1 bedroom</option><option value="2" selected>2 bedrooms</option><option value="3">3 bedrooms</option><option value="4">4 bedrooms</option></select></div>
     <div class="row" id="freqrow"><label for="freq">How often</label>
-      <select id="freq"><option value="o">One time</option><option value="w">Every week (10% off)</option><option value="f">Every 2 weeks (5% off)</option><option value="m">Every 4 weeks</option></select></div>
+      <select id="freq"><option value="o">One time</option><option value="w">Every week (10% off after the first clean)</option><option value="f">Every 2 weeks (5% off after the first clean)</option><option value="m">Every 4 weeks</option></select></div>
     <div class="row" id="coderow"><label for="code">Discount code</label><div class="codebox"><input id="code" placeholder="Enter code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="btn alt sm" id="applycode">Apply</button></div></div>
     <p class="note" id="codemsg" role="status"></p>
     <div class="total"><span id="plabel">Price per clean</span><span class="pr"><s id="was" hidden></s><strong id="price">$0</strong></span></div>
+    <p id="recur" hidden style="margin:.4rem 0 0;font-weight:600;font-size:.92rem"></p>
     <p class="note" id="mins"></p>
     <form id="lf" class="lf" novalidate>
       <h3>Want a firm quote? We’ll call you.</h3>
@@ -191,9 +199,9 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
 <section id="services"><div class="wrap">
   <h2>Three ways we clean Hobart homes</h2>
   <div class="services">
-    <div><h3>Premium house clean</h3><p>Home cleaning in Hobart covering the kitchen, lounge and dining, entry and hallway, bathroom and bedrooms. Book a once-off cleaning service or a regular clean, with 10% off weekly and 5% off fortnightly.</p></div>
-    <div><h3>Spring / deep clean</h3><p>Our spring clean and deep clean for Hobart homes is priced by bedrooms, with a minimum time on site so nothing is rushed.</p></div>
-    <div><h3>End of lease</h3><p>Flat-rate end of lease cleaning in Hobart for handing the keys back, backed by our Bond Back Guarantee.</p></div>
+    <div><h3>Premium house clean</h3><p>Home cleaning in Hobart covering the kitchen, lounge and dining, entry and hallway, bathroom and bedrooms. Book a once-off cleaning service or a regular clean, with 10% off weekly and 5% off fortnightly. <a href="premium-clean.html">See what's included</a></p></div>
+    <div><h3>Spring / deep clean</h3><p>Our spring clean and deep clean for Hobart homes is priced by bedrooms, with a minimum time on site so nothing is rushed. <a href="deep-clean.html">See what's included</a></p></div>
+    <div><h3>End of lease</h3><p>Flat-rate end of lease cleaning in Hobart for handing the keys back, backed by our Bond Back Guarantee. <a href="end-of-lease-clean.html">See what's included</a></p></div>
   </div>
 </div></section>
 
@@ -258,17 +266,12 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
   </div>
   <div>
     <h4>Services</h4>
-    <ul>
-      <li><a href="index.html#prices">Premium house clean</a></li>
-      <li><a href="index.html#prices">Spring / deep clean</a></li>
-      <li><a href="index.html#prices">End of lease clean</a></li>
-      <li><a href="gift.html">Gift a clean</a></li>
-    </ul>
+    <ul><li><a href="premium-clean.html">Premium house clean</a></li><li><a href="deep-clean.html">Spring / deep clean</a></li><li><a href="end-of-lease-clean.html">End of lease clean</a></li><li><a href="commercial-cleaning.html">Commercial cleaning</a></li><li><a href="gift.html">Gift a clean</a></li></ul>
   </div>
   <div>
     <h4>Quick links</h4>
     <ul>
-      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li>
       <li><a href="index.html#prices">Prices</a></li>
       <li><a href="book.html">Book a clean</a></li>
       <li><a href="gift.html">Gift a clean</a></li>
@@ -303,7 +306,7 @@ const DISCOUNTS={XMAS26:{type:'base',label:'Christmas prices'}};
 /* Quote requests and bookings are sent to your Google Apps Script (Code.gs). */
 const APPS={url:'https://script.google.com/macros/s/AKfycbyrgNFM8Hb78SoXJUI5UB7cyWppwiwVR_qr7QuLyn7TY5YYcu9nMZ8WRc0_F9FCkIp1/exec',token:'hcs-2815c361ca0e8eba'};
 let applied=null;
-function discOf(p,s){const d=applied&&DISCOUNTS[applied];if(!d)return 0;if(d.services&&!d.services.includes(s))return 0;if(d.type==='base'){const b=$('bed').value,f=s==='prem'?$('freq').value:'o';return Math.max(0,p-(s==='prem'?DBASE.prem[b][f]:DBASE[s][b]))}return d.type==='percent'?Math.round(p*d.value/100):Math.min(p,d.value)}
+function discOf(p,s){const d=applied&&DISCOUNTS[applied];if(!d)return 0;if(d.services&&!d.services.includes(s))return 0;if(d.type==='base'){const b=$('bed').value,f='o';return Math.max(0,p-(s==='prem'?DBASE.prem[b][f]:DBASE[s][b]))}return d.type==='percent'?Math.round(p*d.value/100):Math.min(p,d.value)}
 function codeMsg(off){
   if(!applied)return;
   const d=DISCOUNTS[applied];
@@ -329,16 +332,18 @@ function calc(){
   if(eol&&$('bed').value==='0')$('bed').value='1';
   $('freqrow').hidden=s!=='prem';
   const b=$('bed').value,f=s==='prem'?$('freq').value:'o';
-  const p=s==='prem'?D.prem[b][f]:D[s][b];
+  const p=s==='prem'?D.prem[b].o:D[s][b];
+  const recur=(s==='prem'&&f!=='o')?(applied&&DISCOUNTS[applied]&&DISCOUNTS[applied].type==='base'?DBASE.prem[b][f]:D.prem[b][f]):0;
   const off=discOf(p,s),fin=p-off,pre=s==='prem'?'':'From ';
   $('price').textContent=pre+money(fin);
   $('was').hidden=!off;$('was').textContent=off?money(p):'';
   codeMsg(off);
-  $('plabel').textContent=s==='prem'?(f==='o'?'Price':'Price per clean'):'Estimated price';
+  $('recur').hidden=!recur;$('recur').textContent=recur?'Then '+money(recur)+' per clean from your second clean ('+FQ[f].toLowerCase()+').':'';
+  $('plabel').textContent=s==='prem'?(f==='o'?'Price':'First clean'):'Estimated price';
   const m=MINS[s]&&MINS[s][b];
   $('mins').textContent=m?'Minimum time on site: '+m+' hours.':'';
   const sv=$('svc').selectedOptions[0].text,bd=$('bed').selectedOptions[0].text;
-  cur={text:sv+', '+bd+(s==='prem'?', '+FQ[f]:'')+' — '+(s==='prem'?'':'from ')+money(fin)+(off?' (code '+applied+' applied, was '+money(p)+')':''),svc:sv,size:bd,freq:(s==='prem'?FQ[f]:''),price:fin,code:(off?applied:'')};
+  cur={text:sv+', '+bd+(s==='prem'?', '+FQ[f]:'')+' — '+(s==='prem'?'':'from ')+money(fin)+(off?' (code '+applied+' applied, was '+money(p)+')':''),svc:sv,size:bd,freq:(s==='prem'?FQ[f]+(recur?' (then '+money(recur)+' per clean)':''):''),price:fin,code:(off?applied:'')};
   /* keep the "book online" links in step with the calculator */
   const q=new URLSearchParams({s:s,b:b,f:f});if(off)q.set('c',applied);
   $('booklink').href='book.html?'+q.toString();$('herobook').href='book.html?'+q.toString();
