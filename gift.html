@@ -502,5 +502,11 @@ $('gf').addEventListener('submit',async e=>{
 });
 loadBusy();
 </script>
+<script>
+/* Clarity: show option choices (service, size, frequency, extras) but keep typed text masked */
+(function(){function u(r){try{(r.querySelectorAll?r:document).querySelectorAll('select,input[type=radio],input[type=checkbox]').forEach(function(e){e.setAttribute('data-clarity-unmask','true')})}catch(_){}}
+u(document);document.addEventListener('DOMContentLoaded',function(){u(document)});
+try{new MutationObserver(function(m){m.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('select,input[type=radio],input[type=checkbox]'))n.setAttribute('data-clarity-unmask','true');u(n)}})})}).observe(document.documentElement,{childList:true,subtree:true})}catch(_){}})();
+</script>
 </body>
 </html>
