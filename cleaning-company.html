@@ -54,6 +54,19 @@ section>.wrap>h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:2rem;max-width
 .steps li::before{content:counter(s);display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--lemon);color:var(--lemon-ink);font:800 1.2rem "Bricolage Grotesque";margin-bottom:.8rem}
 .steps h3{font-size:1.2rem;margin-bottom:.3rem}
 .steps p{margin:0;color:var(--muted)}
+.giftsec{background:var(--ink);color:#fff;border-top:0}
+.giftsec .gg{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center}
+.giftsec h2{color:#fff;margin-bottom:1rem!important}
+.giftsec p{color:#d5e2e6;margin:0 0 1rem}
+.giftsec .eyebrow2{display:inline-block;background:var(--lemon);color:var(--lemon-ink);font-weight:700;font-size:.85rem;border-radius:2rem;padding:.2rem .8rem;margin-bottom:1rem}
+.giftsec .btn{background:var(--lemon);color:var(--lemon-ink);font-weight:700}
+.giftsec .small{font-size:.9rem;color:#9fb8c2;margin:.9rem 0 0}
+.giftsec ol{list-style:none;margin:0;padding:0;counter-reset:g;display:grid;gap:.8rem}
+.giftsec li{counter-increment:g;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:1rem;padding:1rem 1.1rem 1rem 3.6rem;position:relative}
+.giftsec li::before{content:counter(g);position:absolute;left:1rem;top:1rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--lemon);color:var(--lemon-ink);display:grid;place-items:center;font:800 1rem "Bricolage Grotesque"}
+.giftsec li b{display:block;color:#fff}
+.giftsec li span{color:#d5e2e6;font-size:.95rem}
+@media(max-width:800px){.giftsec .gg{grid-template-columns:1fr}}
 .band{background:var(--mist)}
 .incl{columns:2;gap:3rem;padding:0;list-style:none;margin:0}
 .incl li{padding:.45rem 0 .45rem 1.8rem;position:relative;break-inside:avoid}
@@ -153,7 +166,7 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
 <div class="wrap">
 <header>
   <a class="logo" href="#top"><span>Hobart</span>Cleaning Services</a>
-  <nav><a href="#services">Services</a><a href="about.html">About us</a><a href="#prices">Prices</a><a href="#contact">Contact</a><a href="book.html" class="btn">Book now</a></nav>
+  <nav><a href="#services">Services</a><a href="about.html">About us</a><a href="#prices">Prices</a><a href="#gift">Gift a clean</a><a href="#contact">Contact</a><a href="book.html" class="btn">Book now</a></nav>
 </header>
 
 <main id="top">
@@ -163,6 +176,7 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
     <h1>Come home to a clean house in Hobart.</h1>
     <p>Flat-rate pricing by the size of your home. Get your price in seconds, then book online or call 0458 283 459.</p>
     <p class="cta"><a class="btn" href="book.html" id="herobook">Book now</a><span class="hand">Under 60 seconds</span></p>
+    <p style="margin:.8rem 0 0"><a href="#gift" class="giftcta" data-pos="hero" style="font-weight:600">🎁 Buying for someone else? Send a gift clean</a></p>
   </div>
   <div class="quote" aria-labelledby="qh">
     <h2 id="qh">Get an instant price</h2>
@@ -195,6 +209,21 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
 </div>
 </main>
 </div>
+
+<section id="gift" class="giftsec"><div class="wrap"><div class="gg">
+  <div>
+    <span class="eyebrow2">🎁 Gift a clean</span>
+    <h2>Give someone the gift of a clean home.</h2>
+    <p>Not sure what to get? Skip the gift card. Pick the clean, add their details and pay online. They get a gift email, and we turn up in January to clean. Gift cleans start from $83.</p>
+    <p><a class="btn giftcta" href="gift.html" data-pos="home-gift">Buy a gift</a></p>
+    <p class="small">Cleans are booked for January 2027. The date can be changed free up to 48 hours before.</p>
+  </div>
+  <ol>
+    <li><b>Choose the clean</b><span>Premium, deep or end of lease, sized to their home.</span></li>
+    <li><b>Add their details and pay</b><span>Takes about two minutes, with secure payment by Stripe.</span></li>
+    <li><b>They get it by email</b><span>Your message and their gift arrive straight away, then we clean.</span></li>
+  </ol>
+</div></div></section>
 
 <section id="services"><div class="wrap">
   <h2>Three ways we clean Hobart homes</h2>
@@ -374,6 +403,9 @@ document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{
 $('applycode').addEventListener('click',()=>applyCode($('code').value));
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyCode($('code').value)}});
 applyCode('XMAS26'); /* prefill and apply the Christmas code on load */
+</script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.giftcta');if(!a)return;try{if(window.clarity)clarity('event','gift_click_'+(a.getAttribute('data-pos')||'x'))}catch(_){}try{if(window.va)va('event',{name:'gift_click',data:{pos:a.getAttribute('data-pos')||'x'}})}catch(_){}});
 </script>
 </body>
 </html>
