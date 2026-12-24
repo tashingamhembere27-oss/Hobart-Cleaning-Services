@@ -76,7 +76,7 @@ h1{font-size:clamp(1.9rem,8vw,2.7rem);font-weight:800}
 [hidden]{display:none!important}
 .step{animation:in .25s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
-.wrap.vid{max-width:760px}.wtv{color:var(--lemon);margin:1.2rem 0 1.2rem}video{width:100%;border-radius:16px;background:#000;display:block}.vwrap{margin:0 0 1.2rem}.big{display:block;width:100%;border:0;border-radius:16px;padding:1rem;font:800 1.15rem "Bricolage Grotesque",Georgia,sans-serif;background:var(--lemon);color:var(--lemon-ink);text-align:center;text-decoration:none;cursor:pointer}
+.wrap.vid{max-width:760px}.vrow{display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem}.vrow .vwrap{flex:1;min-width:0;margin:0}.skip{flex:0 0 78px;background:none;border:0;color:#fff;cursor:pointer;font:600 .78rem/1.2 Figtree,system-ui,sans-serif;text-align:center;padding:0}.skip i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto .4rem;border-radius:50%;background:var(--lemon);color:var(--lemon-ink);font-style:normal;font-size:1.9rem;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.35)}.skip:active i{transform:scale(.94)}.wtv{color:var(--lemon);margin:1.2rem 0 1.2rem}video{width:100%;border-radius:16px;background:#000;display:block}.vwrap{margin:0 0 1.2rem}.big{display:block;width:100%;border:0;border-radius:16px;padding:1rem;font:800 1.15rem "Bricolage Grotesque",Georgia,sans-serif;background:var(--lemon);color:var(--lemon-ink);text-align:center;text-decoration:none;cursor:pointer}
 #sBook,#sGift{--bg:#fff;--surface:#fff;--ink:#0d2530;--muted:#4f6670;--line:#d5e2e6;--accent:#1d6fa5;--accent-ink:#fff;--red:#c1121f;--red-ink:#fff;--lemon:#f2c14e;--lemon-ink:#1d2b24;--mist:#e8f3f7;text-align:left;color:#0d2530;font-size:1.05rem;line-height:1.6;font-family:Figtree,system-ui,sans-serif}
 #sBook [hidden],#sGift [hidden]{display:none!important}
 #sBook .done,#sGift .done{color:#0d2530}
@@ -453,7 +453,7 @@ h1{font-size:clamp(1.9rem,8vw,2.7rem);font-weight:800}
 
   <section id="g2" class="step" hidden>
     <h1 class="wtv">Watch this video</h1>
-    <div class="vwrap"><video id="v" controls playsinline preload="metadata" src="gift-vsl.mp4"></video></div>
+    <div class="vrow"><div class="vwrap"><video id="v" controls playsinline preload="metadata" src="gift-vsl.mp4"></video></div><button class="skip" id="skip" type="button" aria-label="Skip the video and buy a gift"><i>&rarr;</i><span>Skip to buy a gift</span></button></div>
     <a class="big" id="cont" href="gift.html">Continue</a>
     <button class="back" id="gback" type="button">&larr; Back</button>
   </section>
@@ -789,6 +789,7 @@ h1{font-size:clamp(1.9rem,8vw,2.7rem);font-weight:800}
   document.getElementById('yes').onclick=function(){ev('gstart_yes');s1.hidden=true;g2.hidden=false;wrap.classList.add('vid');window.scrollTo(0,0)};
   document.getElementById('no').onclick=function(){ev('gstart_no');show('book')};
   document.getElementById('gback').onclick=function(){try{vid.pause()}catch(e){}g2.hidden=true;s1.hidden=false;wrap.classList.remove('vid')};
+  document.getElementById('skip').onclick=function(){ev('gstart_skip');try{vid.pause()}catch(e2){}g2.hidden=true;wrap.classList.remove('vid');show('gift')};
   document.getElementById('cont').onclick=function(e){e.preventDefault();ev('gstart_continue');try{vid.pause()}catch(e2){}g2.hidden=true;wrap.classList.remove('vid');show('gift')};
   vid.addEventListener('play',function(){ev('gstart_video_play')});vid.addEventListener('ended',function(){ev('gstart_video_end')});
   document.getElementById('callLink').addEventListener('click',function(){ev('gstart_call')});
