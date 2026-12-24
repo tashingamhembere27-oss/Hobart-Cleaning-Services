@@ -449,6 +449,7 @@ function showPaid(o){
 }
 (function(){
   const q=new URLSearchParams(location.search);
+  if(['prem','deep','eol'].includes(q.get('s'))&&$('svc')){$('svc').value=q.get('s');$('svc').dispatchEvent(new Event('change'))}
   if(q.get('paid')){
     let o=null;try{o=JSON.parse(localStorage.getItem('hcsGift')||'null')}catch(e){}
     if(o&&o.ref)showPaid(o);
