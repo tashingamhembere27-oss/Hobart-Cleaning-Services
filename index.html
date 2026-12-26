@@ -142,7 +142,7 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
 
 .cta{display:flex;align-items:center;gap:1rem;margin:1.6rem 0 0!important}
 .hand{font:italic 600 1.05rem Figtree,sans-serif;color:var(--accent)}
-.lf{border-top:2px dashed var(--line);margin-top:1.2rem;padding-top:1.2rem}
+.lf{border-top:2px dashed var(--line);margin-top:1.2rem;padding-top:1.2rem}.lf[hidden]{display:none}#booknow[hidden]{display:none}.lfov{position:fixed;inset:0;z-index:9000;background:rgba(13,37,48,.7);display:flex;align-items:center;justify-content:center;padding:1rem}.lfov[hidden]{display:none}.lfbox{position:relative;background:#fff;color:#0d2530;border-radius:1.2rem;padding:1.4rem 1.3rem;width:100%;max-width:460px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}.lfbox .lf{border-top:0;margin-top:0;padding-top:0}.lfbox .lf h3{padding-right:2rem}.lfx{position:absolute;top:.6rem;right:.7rem;border:0;background:#e8f3f7;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.3rem;cursor:pointer;color:#0d2530}
 .lf h3{font-size:1.2rem;margin-bottom:.8rem}
 .lf label{margin-bottom:.6rem;font-size:.95rem}
 .lf .btn{width:100%;text-align:center;margin-top:.4rem}
@@ -186,13 +186,20 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
       <select id="bed"><option value="0">Studio</option><option value="1">1 bedroom</option><option value="2" selected>2 bedrooms</option><option value="3">3 bedrooms</option><option value="4">4 bedrooms</option></select></div>
     <div class="row" id="freqrow"><label for="freq">How often</label>
       <select id="freq"><option value="o">One time</option><option value="w">Every week (10% off after the first clean)</option><option value="f">Every 2 weeks (5% off after the first clean)</option><option value="m">Every 4 weeks</option></select></div>
-    <div class="row" id="coderow"><label for="code">Discount code</label><div class="codebox"><input id="code" placeholder="Enter code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="btn alt sm" id="applycode">Apply</button></div></div>
+    <div class="row" id="coderow"><label for="code">Discount code</label><div class="codebox"><input id="code" placeholder="Enter code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="btn alt sm" id="applycode">Apply discount code</button></div></div>
     <p class="note" id="codemsg" role="status"></p>
     <div class="total"><span id="plabel">Price per clean</span><span class="pr"><s id="was" hidden></s><strong id="price">$0</strong></span></div>
     <p id="recur" hidden style="margin:.4rem 0 0;font-weight:600;font-size:.92rem"></p>
     <p class="note" id="mins"></p>
-    <form id="lf" class="lf" novalidate>
-      <h3>Want a firm quote? We’ll call you.</h3>
+    <button class="btn" type="button" id="booknow" style="width:100%;font-size:1.1rem;margin-top:.8rem">Book now</button>
+    
+    <p class="note">Prices are estimates for a property in good condition. If it differs from your description, we’ll contact you before we start.</p>
+  </div>
+</div>
+</main>
+<div class="lfov" id="lfov" hidden role="dialog" aria-modal="true" aria-labelledby="lft"><div class="lfbox"><button class="lfx" id="lfx" type="button" aria-label="Close">&times;</button>
+<form id="lf" class="lf" novalidate>
+      <h3 id="lft">Almost there. Leave your details and we’ll call you to lock in your booking.</h3>
       <div class="g2">
         <label>First name<input id="lfn" autocomplete="given-name" required></label>
         <label>Phone<input id="lph" type="tel" autocomplete="tel" required></label>
@@ -200,14 +207,12 @@ select.f{width:100%;margin-top:.3rem;padding:.7rem}
         <label>Postcode<input id="lpc" inputmode="numeric" maxlength="4" required></label>
       </div>
       <input id="lhp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <button class="btn" type="submit" id="lsub">Get my quote</button>
+      <button class="btn" type="submit" id="lsub">Next</button>
       <p class="note" id="lmsg" role="status"></p>
-      <a class="btn alt" id="booklink" href="book.html">Or book online now</a>
+      <a class="btn alt" id="booklink" href="book.html">Prefer to book it yourself online?</a>
     </form>
-    <p class="note">Prices are estimates for a property in good condition. If it differs from your description, we’ll contact you before we start.</p>
-  </div>
-</div>
-</main>
+</div></div>
+
 </div>
 
 <section id="gift" class="giftsec"><div class="wrap"><div class="gg">
@@ -378,19 +383,25 @@ function calc(){
   $('booklink').href='book.html?'+q.toString();$('herobook').href='book.html?'+q.toString();
 }
 ['svc','bed','freq'].forEach(i=>$(i).addEventListener('change',calc));
+$('booknow').addEventListener('click',()=>{try{if(window.clarity)clarity('event','home_booknow')}catch(_){}$('lfov').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('lfn').focus({preventScroll:true}),150)});
+const closeLf=()=>{$('lfov').hidden=true;document.body.style.overflow=''};
+$('lfx').addEventListener('click',closeLf);$('lfov').addEventListener('click',e=>{if(e.target===$('lfov'))closeLf()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lfov').hidden)closeLf()});
 $('lf').addEventListener('submit',async e=>{
   e.preventDefault();
   const m=$('lmsg');
   if(!$('lfn').value.trim()||!$('lph').value.trim()){m.textContent='Please add your name and phone number.';return}
   if(!/^\d{4}$/.test($('lpc').value.trim())){m.textContent='Enter a 4-digit postcode.';return}
   $('lsub').disabled=true;m.textContent='Sending…';
-  const ok='Thanks '+$('lfn').value.trim()+'! We’ll call or text you shortly (8am–8pm, 7 days) with your quote.';
+  const ok='Thanks '+$('lfn').value.trim()+'! Taking you to the next step…';
   if($('lhp').value){m.textContent=ok;return}
   const data={token:APPS.token,type:'lead',hp:'',summary:cur.text,service:cur.svc,size:cur.size,frequency:cur.freq,price:cur.price,code:cur.code,
     name:$('lfn').value.trim(),phone:$('lph').value.trim(),email:$('lem').value.trim(),postcode:$('lpc').value.trim()};
   try{
     await fetch(APPS.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});
     m.textContent=ok;$('lf').querySelectorAll('input,button[type=submit]').forEach(i=>i.disabled=true);
+    try{sessionStorage.setItem('hcs_lead',JSON.stringify({fn:$('lfn').value.trim(),ph:$('lph').value.trim(),em:$('lem').value.trim(),pc:$('lpc').value.trim()}))}catch(_){}
+    try{if(window.clarity)clarity('event','home_lead_next')}catch(_){}
+    setTimeout(()=>{location.href=$('booklink').href},900);
   }catch(err){
     m.textContent='Sorry, that didn’t send. Please call or text 0458 283 459.';$('lsub').disabled=false;
   }

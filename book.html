@@ -412,6 +412,7 @@ $('code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
 /* values passed from the home page, e.g. book.html?s=deep&b=2&f=o&c=XMAS26 */
 (function(){
   const q=new URLSearchParams(location.search);
+try{const L=JSON.parse(sessionStorage.getItem('hcs_lead')||'null');if(L){if(L.fn&&!$('fn').value)$('fn').value=L.fn;if(L.em&&!$('em').value)$('em').value=L.em;if(L.ph&&!$('ph').value)$('ph').value=L.ph;if(L.pc&&!$('pc2').value)$('pc2').value=L.pc}}catch(_){}
   if(['prem','deep','eol'].includes(q.get('s')))$('svc').value=q.get('s');
   if(/^[0-4]$/.test(q.get('b')||''))$('bed').value=q.get('b');
   const f=document.querySelector('input[name=f][value="'+(q.get('f')||'o')+'"]');if(f)f.checked=true;
